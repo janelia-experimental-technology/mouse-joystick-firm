@@ -1,0 +1,10 @@
+{
+  "file": "mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2",
+  "version": "v1.0.2",
+  "sha256": "dac3a7d3a8c9d2e33392628225caa97b31921f908c04f765d36d12657bb983d7",
+  "travel_lo": -30.0,
+  "travel_hi": 0.0,
+  "source": "mouse-joystick-firm 9bcb680fe30c5858c4159c8947477c9199731a41, examples/PyControlLinkQp, env mouse_joystick_qp_rev2",
+  "released": true,
+  "exported": "2026-12-02"
+}

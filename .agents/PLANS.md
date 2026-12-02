@@ -25,14 +25,17 @@ his Windows or macOS desktop through a pull request to `joystick-rig`.
   at -20/-25/-30 on both levers, -30.5 refused, home from -30.
   `evidence/2026-12-02-0908-deskrig-travel-limit/`, bring-up log section
   "Desk rig — commandable travel widened to −30°".
-- [ ] Peter: review, commit, tag (docs assume `v1.0.2`; if the tag is named
-  otherwise, the name appears in the `joystick-rig` README, note, `AGENTS.md`
-  row and three pointer edits, and in `pycontrol/tasks/mouse_joystick_check.py`).
-- [ ] From the clean tag: `pixi run build examples/PyControlLinkQp
-  mouse_joystick_qp_rev2`, `python tools/export_uf2.py --dest
-  <joystick-rig>/firmware/mouse-joystick`, then reflash the desk boards from
-  that folder with `update_firmware.py` and keep the read-back
-  (`fw=v1.0.2`). The desk boards are on the bench build until then.
+- [x] Peter committed 9bcb680, tagged `v1.0.2`, pushed to origin, jet and
+  peterpolidoro (2026-12-02).
+- [x] Built from the clean tag, staged with `tools/export_uf2.py` into the
+  `joystick-rig` branch (sha256 dac3a7d3...), desk boards reflashed from it
+  by Peter with `update_firmware.py`: `fw=v1.0.2`, travel -30..0 on both;
+  one trial at -30 on each with the tagged image. Recorded in the evidence
+  directory after the tag, so that addition is a follow-up commit.
+- [ ] The updater on Windows: Peter's laptop with the desk rig's three USB
+  cables, `--list` then the update, before the pull request. On a pass,
+  drop the "not run on Windows" caveats from the `joystick-rig` README, the
+  updater's docstring and the pull-request body.
 - [ ] Peter: commit the `joystick-rig` branch, push to his fork, open the
   pull request against `sourishmukh/joystick-rig` `main`.
 - [ ] At Rig 1: the updater's first run on Windows or macOS (`--list`

@@ -9,7 +9,8 @@ why: the researcher could not present a lever closer to the animal than about -1
 firmware: v1.0.1-7-g78dbe91-dirty, examples/PyControlLinkQp, mouse_joystick_qp_rev2: HEAD 78dbe91
   plus the uncommitted travel change (five files; no other source differs from v1.0.1 except
   the MJ_BOARD_REV #error). UF2 sha256 5d58cf1a...240470 (firmware_dev_build.json). A BENCH
-  BUILD, not a release: the boards are to be reflashed from the tag once Peter has made it.
+  BUILD, not a release; the boards were reflashed from the tag v1.0.2 the same morning ("the
+  release", below).
   Host checks before flashing: 157 of 157 native tests (156 + test_commandable_travel; ar and
   ranlib symlinked from the conda names for PlatformIO's native platform), 189 pycontrol tests,
   and compiles of PyControlLinkQp for qp_rev2, qp_rev1, qp_sim_usb and PyControlLink for rev2
@@ -74,9 +75,21 @@ updater, second pass, 09:23 (flash_bootsel_path.log), after the motion runs, wit
   both fw=v1.0.1-7-g78dbe91-dirty, travel -30.0..0.0. Also exercised without a board: no
   firmware.json (refuses), an image one byte longer than its manifest (refuses, both hashes
   printed). No motion after this pass.
+the release, 09:41-09:55: Peter committed the change as 9bcb680, tagged it v1.0.2 and pushed
+  (origin, jet, peterpolidoro), built examples/PyControlLinkQp for mouse_joystick_qp_rev2 from
+  the clean tag and staged it with tools/export_uf2.py (firmware_v1.0.2.json: sha256
+  dac3a7d3...83d7, released true). The tagged sources are the bench build's: only documents
+  changed between. He then ran update_firmware.py himself with no options
+  (reflash_v1.0.2_from_tag.log): both boards in one run, both touches honoured, read-back
+  fw=v1.0.2, travel -30.0..0.0 on both.
+  09:54 one trial of mouse_joystick_check at -30 on each board with the tagged image: left
+        `fw v1.0.2`, HOMED, TARGET -29.974, RELEASED, NOMOVE, park TARGET -0.091; right
+        `fw v1.0.2`, HOMED first time, TARGET -30.066, RELEASED (torque -2.092 raw), NOMOVE,
+        park TARGET 0.0 (v1.0.2_left_present_m30.*, v1.0.2_right_present_m30.*). `limits`
+        afterwards -30.0..0.0 on both.
 not done: the two-lever task (joystick_alternate.py) was not run, its hardware definition
   wants the lick port; nothing was measured with a meter, a gauge or an analyzer; no hand on
   a lever, so no PULL at a deep present; the stops' positions were not surveyed (neither
   board met one at -30); Rig 1 untouched; update_firmware.py has run on Linux only.
-after: both desk boards on the bench build (the 09:23 image), homed state lost with the rail off, levers near
+after: both desk boards on the tag v1.0.2 (on the bench build until 09:41), homed state lost with the rail off, levers near
   the park; the pyboard holds the bring-up hardware definition and mouse_joystick_check.
