@@ -1,0 +1,3 @@
+b'ack;1;state=HOMED;angle=0.0;xactual=0.724;torque=0.0;brake=0.0;homed=1;limit=0;faults=0;hv=0;t=176069549\n'
+b'ack;2;mask=0\n'
+>

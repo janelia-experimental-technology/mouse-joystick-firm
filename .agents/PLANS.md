@@ -1,5 +1,59 @@
 # Plans
 
+## 2026-12-02: commandable travel -10.125 -> -30 deg, and a rig-PC updater
+
+The researcher could not present a lever past about -10 deg at Rig 1
+(`nak outofrange` at -15 on 2026-11-25). The limit was the desk figure
+`kMeasuredTravelMicrosteps - 2 * kHomeBackoffMicrosteps`; it is now
+`conversions::kTravelLoDeg = -30.0f` in `src/Conversions.hpp` (the comment
+there argues the number from Rig 1's recorded excursions), used by both
+PyControlLink examples and held by `test_commandable_travel`. No protocol or
+device-class change. Peter wants the researcher to update Rig 1 himself from
+his Windows or macOS desktop through a pull request to `joystick-rig`.
+
+- [x] Firmware change; 157 native tests, 189 pycontrol tests; compiles for
+  qp_rev2, qp_rev1, qp_sim_usb, PyControlLink rev2 and rev1.
+- [x] `tools/export_uf2.py`: stages a built image plus `firmware.json` for a
+  rig PC; refuses anything but a clean tag without `--allow-dirty`.
+- [x] `joystick-rig` branch `feat/joystick-firmware-v1.0.2` (from
+  `source/main` ddbd491, uncommitted): `firmware/mouse-joystick/`
+  (`update_firmware.py`, `README.md`), `notes/261202_joystick_travel_limit.md`,
+  pointer edits in three notes, both READMEs, `AGENTS.md`, `.gitattributes`.
+  No image there yet: it has to come from the tag.
+- [x] Desk rig, bench build `v1.0.1-7-g78dbe91-dirty`: both boards flashed
+  with the updater (normal and `--bootsel` paths), `LIMITS` -30..0, presents
+  at -20/-25/-30 on both levers, -30.5 refused, home from -30.
+  `evidence/2026-12-02-0908-deskrig-travel-limit/`, bring-up log section
+  "Desk rig — commandable travel widened to −30°".
+- [ ] Peter: review, commit, tag (docs assume `v1.0.2`; if the tag is named
+  otherwise, the name appears in the `joystick-rig` README, note, `AGENTS.md`
+  row and three pointer edits, and in `pycontrol/tasks/mouse_joystick_check.py`).
+- [ ] From the clean tag: `pixi run build examples/PyControlLinkQp
+  mouse_joystick_qp_rev2`, `python tools/export_uf2.py --dest
+  <joystick-rig>/firmware/mouse-joystick`, then reflash the desk boards from
+  that folder with `update_firmware.py` and keep the read-back
+  (`fw=v1.0.2`). The desk boards are on the bench build until then.
+- [ ] Peter: commit the `joystick-rig` branch, push to his fork, open the
+  pull request against `sourishmukh/joystick-rig` `main`.
+- [ ] At Rig 1: the updater's first run on Windows or macOS (`--list`
+  first), a dry run at the new present angle, the `setup_log.md` entry.
+
+Open, none blocking the pull request:
+
+- The updater has run on Linux only. The Windows drive detection
+  (`GetVolumeInformationW`) and the macOS path (`/Volumes/RPI-RP2`) are
+  untested.
+- Its README tells the researcher to hold "the BOOTSEL button (one of the
+  two small side buttons; the other is reset)" for the by-hand fallback;
+  which of SW601/SW602 it is, and whether they are marked, was not checked.
+- Desk right (board 9): the first home after the reflash faulted
+  `mechanical_stop_first` with the encoder at 16.7 deg against 53.5
+  commanded, then six clean homes. Not explained.
+- The stops are still not set to one range and recorded per joystick, which
+  the bring-up log has asked for since 2026-09-09. -30 relies on them
+  staying outside it.
+- `joystick_alternate.py` was not run at the desk (no lick port there).
+
 ## 2026-10-21: selected SDK/resource ownership completed
 
 Batch ten updates instrument/peripheral-allocation.json, its tool-generated

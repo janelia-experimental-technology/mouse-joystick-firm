@@ -1,0 +1,53 @@
+Transcript of the three updater runs that flashed the desk boards, 09:06-09:07 local, copied
+from the session (the runs were not teed to a file). scripts/update_firmware.py is the tool as
+it ran; firmware_dev_build.json is the manifest it checked the image against.
+
+$ python update_firmware.py --verify            (before: both boards on v1.0.1)
+Image mouse-joystick-firm-v1.0.1-7-g78dbe91-dirty-mouse_joystick_qp_rev2.uf2, firmware v1.0.1-7-g78dbe91-dirty, checksum ok
+
+Reading back through the pyboard on /dev/ttyACM2
+  left  (port 1): serial E4654C159F504534  fw v1.0.1  travel -10.125 .. 0.0 deg   <-- expected v1.0.1-7-g78dbe91-dirty   <-- expected travel_lo -30.0
+  right (port 4): serial E4654C159F234234  fw v1.0.1  travel -10.125 .. 0.0 deg   <-- expected v1.0.1-7-g78dbe91-dirty   <-- expected travel_lo -30.0
+exit 1
+
+$ python update_firmware.py --serial E4654C159F234234 --yes --no-verify
+Image mouse-joystick-firm-v1.0.1-7-g78dbe91-dirty-mouse_joystick_qp_rev2.uf2, firmware v1.0.1-7-g78dbe91-dirty, checksum ok
+
+About to update 1 board(s), one at a time:
+  E4654C159F234234  /dev/ttyACM0
+Stop any running pyControl task first: a board restarts during its update and its
+motor is unpowered until a task raises the rail again.
+
+Board E4654C159F234234 on /dev/ttyACM0
+  restarting it into the bootloader
+    waiting for the RPI-RP2 drive
+  writing the image to /media/peter/RPI-RP2
+    waiting for the board to come back
+  back as E4654C159F234234 on /dev/ttyACM0
+
+Summary
+  E4654C159F234234  updated
+exit 0
+
+$ python update_firmware.py --serial E4654C159F504534 --yes
+Image mouse-joystick-firm-v1.0.1-7-g78dbe91-dirty-mouse_joystick_qp_rev2.uf2, firmware v1.0.1-7-g78dbe91-dirty, checksum ok
+
+About to update 1 board(s), one at a time:
+  E4654C159F504534  /dev/ttyACM1
+Stop any running pyControl task first: a board restarts during its update and its
+motor is unpowered until a task raises the rail again.
+
+Board E4654C159F504534 on /dev/ttyACM1
+  restarting it into the bootloader
+    waiting for the RPI-RP2 drive
+  writing the image to /media/peter/RPI-RP2
+    waiting for the board to come back
+  back as E4654C159F504534 on /dev/ttyACM1
+
+Summary
+  E4654C159F504534  updated
+
+Reading back through the pyboard on /dev/ttyACM2
+  left  (port 1): serial E4654C159F504534  fw v1.0.1-7-g78dbe91-dirty  travel -30.0 .. 0.0 deg
+  right (port 4): serial E4654C159F234234  fw v1.0.1-7-g78dbe91-dirty  travel -30.0 .. 0.0 deg
+exit 0

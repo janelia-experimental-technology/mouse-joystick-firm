@@ -30,7 +30,14 @@ of 1.5605 mV/V (`src/Conversions.hpp`; every reported torque is 0.961 of
 the rig with `pixi run upload` and the version read back over both RJ-45s
 through the rig's own pyboard, followed by each station's force-gauge torque
 calibration (`evidence/2026-10-16-1359-rig1-torque-cal/`,
-`docs/torque-calibration.md`).
+`docs/torque-calibration.md`). `v1.0.2` (2026-12-02) changes one number
+again: a lever can be commanded from the park to −30° instead of −10.125°
+(`kTravelLoDeg` in `src/Conversions.hpp`, which says where the number comes
+from); the protocol and the pyControl files are unchanged. It ran on the
+desk rig first (`evidence/2026-12-02-0908-deskrig-travel-limit/`) and
+reaches Rig 1 from the rig PC, through the image and the updater in
+`joystick-rig/firmware/mouse-joystick/`; Rig 1's boards run `v1.0.1` until
+then.
 
 ## Read This First
 
@@ -109,6 +116,19 @@ the only way to read it. With the pyboard also on USB and nothing else holding
 its port, `tools/pyb_id_probe.py <pyboard tty>` sends `id;1` over Breakout
 ports 1 and 4 and prints both replies; expect `fw=` to name the build just
 flashed.
+
+**From a rig PC, without this toolchain.** `tools/export_uf2.py --dest <folder>`
+copies the built image there as `mouse-joystick-firm-<version>-<env>.uf2`
+with a `firmware.json` (version, SHA-256, the travel limits it enforces); it
+refuses a build that is not a clean tag unless `--allow-dirty` is given. The
+rig repository keeps the current image that way in
+`joystick-rig/firmware/mouse-joystick/`, beside `update_firmware.py`: Python
+and pyserial only, on Windows, macOS or Linux, it does the 1200 baud touch,
+writes the UF2 to the `RPI-RP2` drive, waits for the board's serial to come
+back and reads `id` and `limits` from both boards through the pyboard. First
+used on the desk rig on 2026-12-02
+(`evidence/2026-12-02-0908-deskrig-travel-limit/`); not yet run on Windows or
+macOS.
 
 On USB a board enumerates as manufacturer `Janelia Research Campus`, product
 `mouse-joystick-pcb`, with the RP2040 flash unique id as its serial, so on
@@ -380,6 +400,8 @@ src/                           board support library
 test/native/                   host tests for the Arduino-free arithmetic
 tools/pio_task.py              example selection without editing platformio.ini
 tools/pyb_id_probe.py          `id` over both RJ-45 links through the pyboard REPL
+tools/export_uf2.py            stages a tagged build and its firmware.json for a rig
+                               PC to flash without this toolchain
 tools/torque_cal_run.py        a torque calibration run against a force gauge, the
                                Mark-10 logged beside the board's stream, cues for the
                                person at the lever (docs/torque-calibration.md)

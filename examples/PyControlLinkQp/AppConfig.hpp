@@ -42,12 +42,11 @@ inline mouse_joystick::TmcMotion::Config tmcConfig() {
 #endif
 
 // Zero is the parked position, one clearance step off the switch at the
-// positive end; travel runs negative from there, less a clearance step of
-// margin at the hard stop. Unconfirmed through the protocol on the real
-// mechanism, as in PyControlLink.
-constexpr float kTravelHiDeg = 0.0f;
-constexpr float kTravelLoDeg = conv::microstepsToDegrees(
-    -(conv::kMeasuredTravelMicrosteps - 2 * conv::kHomeBackoffMicrosteps));
+// positive end; travel runs negative from there to conv::kTravelLoDeg, which
+// Conversions.hpp explains and the host tests hold. -10.125 deg until
+// 2026-12-02.
+constexpr float kTravelHiDeg = conv::kTravelHiDeg;
+constexpr float kTravelLoDeg = conv::kTravelLoDeg;
 
 inline mouse_joystick::ProtocolBoard::Config boardConfig() {
   mouse_joystick::ProtocolBoard::Config config;

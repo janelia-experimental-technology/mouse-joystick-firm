@@ -240,6 +240,46 @@ void test_homing_bounds(void) {
   TEST_ASSERT_TRUE(kJogMicrosteps * 3 <= kMeasuredTravelMicrosteps);
 }
 
+void test_commandable_travel(void) {
+  // What LIMITS reports and MOVETO enforces: the park to 30 deg into the
+  // travel (-10.125 until 2026-12-02). Zero is the park, and nothing positive
+  // of it is commandable: that way lies the switch.
+  TEST_ASSERT_EQUAL_FLOAT(0.0f, kTravelHiDeg);
+  TEST_ASSERT_EQUAL_FLOAT(-30.0f, kTravelLoDeg);
+
+  // Inside every stop recorded on the delivered stations, with room for a
+  // pull between the limit and the stop. The shallowest excursion on record is
+  // Rig 1 left's -33.1 deg slide of 2026-10-16; its stop was at about -41 the
+  // next day. Widening the limit past either is a decision, not an edit.
+  const float shallowest_excursion_deg = -33.1f;
+  TEST_ASSERT_TRUE(kTravelLoDeg > shallowest_excursion_deg);
+  const float shallowest_stop_deg = -41.0f;
+  const float pull_room_deg = 10.0f; // a 3.8 deg threshold and then some
+  TEST_ASSERT_TRUE(kTravelLoDeg - pull_room_deg >= shallowest_stop_deg);
+
+  // The driver speaks microsteps: the far limit is 4266 of them (truncated,
+  // so the commanded position is never beyond the limit), and it is past the
+  // old limit's 1440.
+  TEST_ASSERT_EQUAL_INT32(-4266, degreesToMicrosteps(kTravelLoDeg));
+  TEST_ASSERT_TRUE(microstepsToDegrees(degreesToMicrosteps(kTravelLoDeg)) >=
+                   kTravelLoDeg);
+  TEST_ASSERT_TRUE(degreesToMicrosteps(kTravelLoDeg) < -1440);
+
+  // The longest move, limit to park, at the programmed ramp (a trapezoid:
+  // distance / v + v / a) has to sit far inside TmcMotion's 5 s move timeout
+  // and the rig task's 10 s event timeout. 1.03 s.
+  const float v = kJogRevsPerSecond * 360.0f;  // 36 deg/s
+  const float a = kRevsPerSecondSq * 360.0f;   // 180 deg/s^2
+  const float longest_move_s = (kTravelHiDeg - kTravelLoDeg) / v + v / a;
+  TEST_ASSERT_FLOAT_WITHIN(0.01f, 1.033f, longest_move_s);
+  TEST_ASSERT_TRUE(longest_move_s < 2.5f);
+
+  // And homing from the far limit: the approach is bounded two revolutions
+  // away, far past the whole commandable travel plus the park's clearance.
+  TEST_ASSERT_TRUE(kHomeTravelBoundMicrosteps >
+                   -degreesToMicrosteps(kTravelLoDeg) + kHomeBackoffMicrosteps);
+}
+
 void test_non_zero_ramp_parameter_guard(void) {
   // A converted value that survived is used as it stands.
   TEST_ASSERT_EQUAL_UINT32(219, nonZeroRampParameter(219, 219));
@@ -357,6 +397,7 @@ int main(int, char **) {
   RUN_TEST(test_two_stage_homing_velocities);
   RUN_TEST(test_creep_bound_covers_the_approach_overshoot);
   RUN_TEST(test_homing_bounds);
+  RUN_TEST(test_commandable_travel);
   RUN_TEST(test_non_zero_ramp_parameter_guard);
   RUN_TEST(test_the_chip_acceleration_quantum_is_the_trap);
   RUN_TEST(test_follow_threshold_is_a_fraction);

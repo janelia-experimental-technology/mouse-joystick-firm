@@ -1,0 +1,82 @@
+Desk rig: the commandable travel widened from -10.125 to -30 deg, and the rig-PC firmware
+updater tried for the first time. Peter's desk computer, 2026-12-02, 09:06-09:18 local.
+why: the researcher could not present a lever closer to the animal than about -10 deg at Rig 1
+  (`nak outofrange` at -15 on 2026-11-25, asked about at the start of December). The limit was
+  kMeasuredTravelMicrosteps less two clearance steps, a desk figure from 2026-09-02; the
+  bring-up log has called it known wrong and known safe since 2026-09-03. It is now
+  conversions::kTravelLoDeg = -30.0 (src/Conversions.hpp, where the choice is argued), used by
+  examples/PyControlLinkQp/AppConfig.hpp and examples/PyControlLink.
+firmware: v1.0.1-7-g78dbe91-dirty, examples/PyControlLinkQp, mouse_joystick_qp_rev2: HEAD 78dbe91
+  plus the uncommitted travel change (five files; no other source differs from v1.0.1 except
+  the MJ_BOARD_REV #error). UF2 sha256 5d58cf1a...240470 (firmware_dev_build.json). A BENCH
+  BUILD, not a release: the boards are to be reflashed from the tag once Peter has made it.
+  Host checks before flashing: 157 of 157 native tests (156 + test_commandable_travel; ar and
+  ranlib symlinked from the conda names for PlatformIO's native platform), 189 pycontrol tests,
+  and compiles of PyControlLinkQp for qp_rev2, qp_rev1, qp_sim_usb and PyControlLink for rev2
+  and rev1.
+host: Peter's desk computer (Debian 13, Guix shell inside the pixi default environment), pyserial
+  3.5; the pyControl runs with .pixi/envs/pycontrol/bin/python and pyControl 2.1.1 from
+  ~/Repositories/github/pycontrol-code. Boards on /dev/ttyACM0 (board 9, unit D, right,
+  E4654C159F234234, Breakout port 4) and /dev/ttyACM1 (board 8, unit C, left, E4654C159F504534,
+  port 1); pyboard 3968348E3233 on /dev/ttyACM2. 36 V on. No logic-analyzer capture was taken.
+  Nobody at the levers; Peter in the conversation.
+flashing (flash_and_readback.log): the new tool for the rig PC, joystick-rig
+  firmware/mouse-joystick/update_firmware.py (scripts/update_firmware.py is the copy that ran),
+  pyserial only: checks the image against firmware.json, 1200 baud touch, waits for the RPI-RP2
+  drive, writes the UF2 to it, waits for the board's serial to return, then reads `id` and
+  `limits` from each board through the pyboard's raw REPL.
+  09:06 before: both boards fw=v1.0.1, travel -10.125..0.
+  09:06 board 9: touch honoured, drive auto-mounted at /media/peter/RPI-RP2, image written, back
+        on /dev/ttyACM0.
+  09:07 board 8: the same, back on /dev/ttyACM1. Read-back: both fw=v1.0.1-7-g78dbe91-dirty,
+        travel -30.0..0.0. Neither board needed its button; picotool was not involved.
+motion, pyControl's own board API through tools/pycontrol_run.py; mouse_joystick_check on the
+bring-up hardware definition unless said otherwise; 36 V on:
+  09:08 right, present -20: FAULT code 3 mechanical_stop_first 1.40 s into the first home after
+        the reflash (right_present_m20.log; its .json was not written, the --out path was
+        relative and the runner changes directory). status afterwards: angle 16.734, xactual
+        53.501, limit 0 (right_after_home_fault_status.txt): the ramp generator had commanded
+        53.5 deg toward the switch and the encoder had gone 16.7. NOT REPRODUCED: the same run
+        at 09:14 homed in 0.97 s and so did the five homes after it. Cause not established; the
+        lever had not been driven since October and started from wherever it rested. Homing
+        code is unchanged by this build.
+  09:10 left, present -20: HOMED, TARGET -19.983 0.80 s after the command, RELEASED, NOMOVE,
+        TRIAL, park TARGET 0.0 (left_present_m20.*).
+  09:11 left, present -30 (the new limit): TARGET -29.974 after 1.06 s, RELEASED, NOMOVE, TRIAL,
+        park TARGET -0.091 after 1.22 s (left_present_m300.*).
+  09:12 left, present -30.5: `nak seq=32 reason=outofrange` 7 ms after the command, nothing
+        moved, fault mask 0 (left_present_m305.*).
+  09:12 left, the rig's own task verbatim (joystick-rig main ddbd491, tasks/rig1/
+        joystick_trial.py on hardware_definitions/superseded/hardware_definition_joystick_261007.py,
+        the definition without the lick port), 6 trials, present_degrees -25, iti 1 s:
+        present TARGETs -25.024, -25.024, -24.933, -25.024, -25.024, -24.933; parks -0.091 x5
+        and 0.0; `session complete: 6 trials`, no fault (left_rigtask_6trials_m25.*).
+  09:14 right, present -20 (the retry): HOMED, TARGET -19.983, RELEASED with torque -2.063 raw,
+        NOMOVE, TRIAL, park TARGET +0.267 (right_present_m20_retry.*).
+  09:15 right, the rig's task, 6 trials at -25: present TARGETs -25.024, -24.933, -25.024,
+        -25.024, -25.116, -25.116; parks +0.084 x4, 0.0, -0.091; no fault
+        (right_rigtask_6trials_m25.*).
+  09:16 right, present -30: TARGET -30.066 after 1.24 s, park -0.091 (right_present_m300.*).
+        This station's stop was at -28.35 on 2026-10-16; it is beyond -30 today.
+  09:16 right, present -30.5: `nak ... outofrange`, nothing moved, mask 0 (right_present_m305.*).
+  09:17 both, do_brake=0 at -30 so the run ends with the rail off and the lever left there
+        (TARGET -30.15 right, -29.974 left), then a new run homing from that: HOMED 1.29 s
+        (right) and 1.27 s (left) after `home`, against 0.86-0.97 s from near the park
+        (*_leave_at_m30.*, *_home_from_m30.*). The right board's park after that run read
+        TARGET +0.809, nine encoder counts past zero toward the switch; its other parks today
+        were within three counts. Not followed up.
+updater, second pass, 09:23 (flash_bootsel_path.log), after the motion runs, with a rebuilt
+  image of the same sources (one comment in src/Conversions.hpp reworded; sha256 a3e5fd85...4a1,
+  firmware_dev_build_2.json; builds of this tree are not bit-identical):
+  board 8 put into its bootloader by a bare 1200 baud touch (drive mounted 3.8 s later), then
+  `update_firmware.py` without options REFUSED because a drive was present, `--bootsel` wrote
+  the image and the board came back under its serial; board 9 by the normal path; read-back
+  both fw=v1.0.1-7-g78dbe91-dirty, travel -30.0..0.0. Also exercised without a board: no
+  firmware.json (refuses), an image one byte longer than its manifest (refuses, both hashes
+  printed). No motion after this pass.
+not done: the two-lever task (joystick_alternate.py) was not run, its hardware definition
+  wants the lick port; nothing was measured with a meter, a gauge or an analyzer; no hand on
+  a lever, so no PULL at a deep present; the stops' positions were not surveyed (neither
+  board met one at -30); Rig 1 untouched; update_firmware.py has run on Linux only.
+after: both desk boards on the bench build (the 09:23 image), homed state lost with the rail off, levers near
+  the park; the pyboard holds the bring-up hardware definition and mouse_joystick_check.

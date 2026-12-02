@@ -103,20 +103,11 @@ mouse_joystick::MotionConfig motionConfig() {
 // Travel limits, and why they are not the corpus's numbers.
 //
 // The corpus uses +/-20 deg because they divide evenly at its placeholder
-// velocity. Those are a TEST FIXTURE, not a property of this mechanism. The
-// bench measured ~4000 microsteps (~28 deg at the motor shaft) of travel with
-// the switch at the positive end and a hard mechanical stop at the negative
-// end.
-//
-// The datum is the switch, so travel runs negative from zero. Both ends keep a
-// jog step of margin: at the positive end because homing parks one clearance
-// step off the switch and driving back into it is what the switch is there to
-// prevent, and at the negative end because a hard stop is not a sensor and
-// hitting it is a stall, not a limit.
-//
-// !! UNCONFIRMED. Derived from bench geometry, never exercised through the
-//    protocol. The first supervised run should walk to each end and check that
-//    MOVETO refuses one microstep further, before anything relies on it.
+// velocity. Those are a TEST FIXTURE, not a property of this mechanism: the
+// switch is at the positive end, a movable hard stop at the negative end, and
+// the limits are the ones Conversions.hpp derives from the stations' recorded
+// travel (kTravelLoDeg; until 2026-12-02 a desk figure, -10.125 deg, from the
+// ~4000 microsteps one station measured on 2026-09-02).
 // ---------------------------------------------------------------------------
 // Zero is now the PARKED position -- homing zeroes both frames there -- so
 // travel runs from 0 down. That is a better zero than the switch edge was: it is
@@ -125,11 +116,10 @@ mouse_joystick::MotionConfig motionConfig() {
 //
 // The park sits one clearance step off the switch, so going positive from zero
 // heads back toward the switch and is simply not allowed. Going negative, the
-// mechanism has the remaining travel less a clearance step of margin at the
-// hard stop -- a stop is not a sensor and reaching it is a stall.
-constexpr float kTravelHiDeg = 0.0f;
-constexpr float kTravelLoDeg = conv::microstepsToDegrees(
-    -(conv::kMeasuredTravelMicrosteps - 2 * conv::kHomeBackoffMicrosteps));
+// limit is conv::kTravelLoDeg (Conversions.hpp; -10.125 deg until 2026-12-02)
+// -- a stop is not a sensor and reaching it is a stall.
+constexpr float kTravelHiDeg = conv::kTravelHiDeg;
+constexpr float kTravelLoDeg = conv::kTravelLoDeg;
 
 TmcMotion::Config tmcConfig() { return TmcMotion::Config(); }
 

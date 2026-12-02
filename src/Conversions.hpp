@@ -350,10 +350,18 @@ constexpr int32_t kWitnessStepMicrosteps = 128; // 0.9 deg at the motor
 // lost time to it.
 constexpr uint32_t kWitnessSweepTimeoutMs = 25000;
 
-// The rig's actual travel, measured on 2026-09-02 on board E4654C159F4D1334:
-// the limit switch bounds the positive end and a mechanical stop bounds the
-// negative end, about 4000 microsteps apart -- 28 degrees at the motor shaft,
-// less at the joystick through the gear pair.
+// The shortest travel this firmware has to work in, measured on 2026-09-02 on
+// board E4654C159F4D1334: the limit switch bounds the positive end and a
+// mechanical stop bounds the negative end, about 4000 microsteps apart -- 28
+// degrees at the motor shaft, which is 28 degrees at the joystick: the gear
+// pair is 1:1.
+//
+// It is where that station's stop sat that day and not a property of the
+// mechanism: the stops are movable and the mechanism swings about 60 degrees
+// (the PCB bring-up log, "The 28 deg travel figure is a hard-stop setting, not
+// a mechanism property", 2026-09-09). So it bounds the homing and bring-up
+// distances below, which have to fit a station with its stop set this close,
+// and it no longer sets the commandable travel; kTravelLoDeg does.
 //
 // This is why the distances below are small. It was not known when the envelope
 // was first written, and the first encoder round trip of 4 x 1280 microsteps
@@ -366,6 +374,42 @@ constexpr int32_t kMeasuredTravelMicrosteps = 4000;
 // back-off cannot land on the opposite end stop. One jog step, a third of the
 // measured travel.
 constexpr int32_t kHomeBackoffMicrosteps = kJogMicrosteps; // 1280
+
+// The commandable travel: what LIMITS reports and what MOVETO and MOVE refuse
+// to leave (`nak;outofrange`, before anything moves). Degrees at the joystick,
+// which are degrees at the motor shaft (1:1).
+//
+// Zero is the park, one clearance step (9 deg) off the switch at the positive
+// end, where homing leaves the joystick; going positive from it heads back
+// into the switch and is not allowed. Travel runs negative from there, toward
+// the animal: a pull is the decreasing-angle direction on every station
+// (BoardCalibration.hpp).
+//
+// -30 deg replaces -10.125 (2026-12-02). The old figure was
+// kMeasuredTravelMicrosteps less a clearance step at each end, 1440
+// microsteps, and it refused two thirds of what every station can reach; the
+// researcher met it at Rig 1 on 2026-11-25 presenting at -15. -30 is inside
+// every excursion recorded on the delivered stations:
+//
+//   Rig 1 left  (E4654C159F404534)  slid to -33.1 on 2026-10-16
+//                                   (evidence/2026-10-16-1359-rig1-torque-cal),
+//                                   stop at about -41 on 2026-10-17
+//   Rig 1 right (E4654C159F274534)  slid to -33.7 on 2026-10-16, stop at
+//                                   about -46 to -50 on 2026-10-17 and -48.2
+//                                   on the bench on 2026-10-07
+//   (the 2026-10-17 figures are the researcher's, joystick-rig
+//   notes/261016_joystick_alternate_setup.md section 12)
+//
+// and the encoder followed the ramp generator to within 0.15 deg over 44 deg
+// on the 2026-09-03 survey, so nothing about a move depends on its length.
+//
+// The far end has no switch. A station whose stop sits inside this limit
+// answers a move past it with `FAULT not_following` about 3 deg of commanded
+// travel later (two follow windows) and drops the rail: safe, and a fault. So the limit is the same on every board and the stops are a rig
+// setting to keep outside it, with room for the task's pull threshold between
+// the presented angle and the stop. Move one and this number is what to check.
+constexpr float kTravelHiDeg = 0.0f;
+constexpr float kTravelLoDeg = -30.0f;
 
 // The creep off the switch moves in steps and stops as soon as the release edge
 // latches, so the bound only has to exceed the worst case: the approach's

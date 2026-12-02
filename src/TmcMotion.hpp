@@ -111,7 +111,9 @@ public:
   struct Config {
     // Bounds. Motion that exceeds one of these is a fault and not a nak,
     // because by then it has started.
-    uint32_t move_timeout_us = 5000000u;   // 5 s; the widest travel is ~0.3 s
+    // 5 s. The widest move, kTravelLoDeg to the park at 36 deg/s and
+    // 180 deg/s^2, is 1.03 s (0.33 s when travel ended at -10.125).
+    uint32_t move_timeout_us = 5000000u;
     uint32_t home_timeout_us = 8000000u;   // 8 s; a measured home is ~2.5 s
     int32_t home_travel_bound_microsteps = conversions::kHomeTravelBoundMicrosteps;
     int32_t home_clearance_microsteps = conversions::kHomeBackoffMicrosteps;
