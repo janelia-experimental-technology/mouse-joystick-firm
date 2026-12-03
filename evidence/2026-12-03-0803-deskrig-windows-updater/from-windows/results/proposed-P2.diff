@@ -1,0 +1,48 @@
+diff --git a/firmware/mouse-joystick/README.md b/firmware/mouse-joystick/README.md
+index aa11dbb..2b91921 100644
+--- a/firmware/mouse-joystick/README.md
++++ b/firmware/mouse-joystick/README.md
+@@ -3,7 +3,7 @@
+ > Created: 2026-12-02
+ 
+ The firmware image for the two mouse-joystick boards and the script that puts
+-it on them from the rig PC. No toolchain, no cable changes, about a minute per
++it on them from the rig PC. No toolchain, no cable changes, a few seconds per
+ board.
+ 
+ | File | What it is |
+@@ -77,6 +77,8 @@ Summary
+ Read the versions back through the pyboard on COM5?
+ pyControl must NOT be connected to it: close the GUI or press Disconnect first.
+   [y/N] y
++
++Reading back through the pyboard on COM5
+   left  (port 1): serial E4654C159F404534  fw v1.0.2  travel -30.0 .. 0.0 deg
+   right (port 4): serial E4654C159F274534  fw v1.0.2  travel -30.0 .. 0.0 deg
+ 
+@@ -87,9 +89,13 @@ What happens, per board: the script opens the board's USB serial port at
+ 1200 baud, which the firmware takes as "restart into the bootloader"; the
+ bootloader shows up as a small USB drive named `RPI-RP2`; the script copies
+ the image onto it; the board restarts on the new firmware and its serial
+-port comes back. While a board is in its bootloader Windows may show the
+-drive in Explorer and then complain that it was removed without ejecting,
+-and macOS says "Disk Not Ejected Properly". Both are the board restarting.
++port comes back. Each board takes about four seconds. While a board is in
++its bootloader Windows may show the drive in Explorer and then complain that
++it was removed without ejecting, or show nothing at all (Windows 11 at the
++desk rig showed nothing), and macOS says "Disk Not Ejected Properly". All of
++that is the board restarting. Device Manager lists a board in its bootloader
++with an entry `RP2 Boot` that has no driver; it needs none, and nothing is
++to be installed.
+ 
+ **The read-back** is the proof. The boards print nothing on USB, so the
+ script asks each one for `id` and `limits` over its RJ-45, through the
+@@ -119,7 +125,7 @@ the rig (`AGENTS.md`, rule 1), and add the entry to `setup_log.md`:
+ 
+ - **`No joystick board found on USB`**: a board's USB cable is out, or the
+   board is already in its bootloader (`--list` shows an `RPI-RP2` drive; see
+-  the next item but one).
++  "The copy did not finish" below).
+ - **A board does not restart** ("The board ignored the restart request",
+   then no drive). Two of the four boards have done this on some computers.
+   Nothing has been written; the board still runs its old firmware. Run the

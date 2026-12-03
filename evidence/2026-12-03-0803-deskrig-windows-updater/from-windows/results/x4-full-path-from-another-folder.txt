@@ -1,0 +1,19 @@
+[Not in the plan. The updater started by its full path with the prompt somewhere else (U:\, where Peter's Command Prompt opens), as in the Linux log. Reads only.]
+PS U:\> & $PY "$T\v1\mouse-joystick\update_firmware.py" --list
+[started 2026-12-03 08:22:42.815 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" "C:\Users\polidorop\jfw-test\v1\mouse-joystick\update_firmware.py" --list > file 2>&1]
+Joystick boards running firmware: 2
+  E4654C159F234234  COM11
+  E4654C159F504534  COM10
+Boards in their bootloader (RPI-RP2 drives): 0
+pyControl pyboard: COM9
+[exit code: 0; wall time: 0.20 s]
+
+PS U:\> & $PY "$T\v1\mouse-joystick\update_firmware.py" --verify
+[started 2026-12-03 08:22:43.025 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" "C:\Users\polidorop\jfw-test\v1\mouse-joystick\update_firmware.py" --verify > file 2>&1]
+Image mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2, firmware v1.0.2, checksum ok
+
+Reading back through the pyboard on COM9
+  left  (port 1): serial E4654C159F504534  fw v1.0.2  travel -30.0 .. 0.0 deg
+  right (port 4): serial E4654C159F234234  fw v1.0.2  travel -30.0 .. 0.0 deg
+[exit code: 0; wall time: 2.47 s]
+

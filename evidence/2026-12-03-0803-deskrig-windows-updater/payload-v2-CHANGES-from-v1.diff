@@ -1,0 +1,208 @@
+--- /home/peter/sciserv/polidorop/mouse-joystick-fw-windows-test/payload/v1/mouse-joystick/update_firmware.py	2026-12-03 07:58:48.000000000 -0500
++++ /home/peter/sciserv/polidorop/mouse-joystick-fw-windows-test/payload/v2/mouse-joystick/update_firmware.py	2026-12-03 08:35:14.000000000 -0500
+@@ -7,6 +7,7 @@
+ Python 3 and pyserial (the `pycontrol` conda environment has both).
+ 
+     conda activate pycontrol
++    F:
+     cd F:\\repos\\joystick-rig\\firmware\\mouse-joystick
+     python update_firmware.py --list      (what is connected; changes nothing)
+     python update_firmware.py             (update every board, one at a time)
+@@ -33,9 +34,9 @@
+     --yes               do not ask before starting
+ 
+ README.md in this folder has the procedure, what to expect, and what to do
+-when a board does not answer the touch. Tested on Linux at the desk rig
+-(2026-12-02); the Windows and macOS paths were written from the platform
+-documentation and had not been run when this was committed.
++when a board does not answer the touch. Tested at the desk rig on Linux
++(2026-12-02) and on Windows 11 (2026-12-03); the macOS path was written from
++the platform documentation and has not been run.
+ ===============================================================================
+ """
+ 
+@@ -145,7 +146,7 @@
+ 
+ def wait_for(what, condition, timeout_s):
+     """Poll `condition` until it returns something true; None on timeout."""
+-    say("    waiting for %s " % what)
++    say("    waiting for %s" % what)
+     end = time.time() + timeout_s
+     while time.time() < end:
+         got = condition()
+@@ -187,7 +188,11 @@
+ # ------------------------------------------------------------------- flashing
+ 
+ def touch_1200(port):
+-    """Ask running firmware to restart into the bootloader."""
++    """Ask running firmware to restart into the bootloader. Returns None, or
++    the error text when the port could not be opened or driven. An error is
++    not a failure by itself: the board can leave USB while its port is still
++    being opened, and then the error is the board obeying. It matters only
++    if the board is still there afterwards."""
+     try:
+         s = serial.Serial()
+         s.port = port
+@@ -197,8 +202,9 @@
+         s.dtr = False
+         time.sleep(0.1)
+         s.close()
+-    except (serial.SerialException, OSError):
+-        pass        # the port vanishing under the call is the board obeying
++    except (serial.SerialException, OSError) as e:
++        return str(e)
++    return None
+ 
+ 
+ def copy_image(image, drive):
+@@ -227,17 +233,22 @@
+         say("  A bootloader drive is already present (%s); see --bootsel. Skipped." % ", ".join(before))
+         return False
+     say("  restarting it into the bootloader")
+-    touch_1200(port)
++    error = touch_1200(port)
+     drive = wait_for("the %s drive" % BOOT_LABEL, lambda: find_boot_drives(), TOUCH_TIMEOUT_S)
+     if not drive:
+         still_running = any(s == serial_no and p == port for s, p in find_boards())
+         if still_running:
+-            say("  The board ignored the restart request. Trying once more.")
++            if error:
++                say("  The board did not restart, and its port could not be opened:")
++                say("    %s" % error)
++                say("  If another program has %s open, close it. Trying once more." % port)
++            else:
++                say("  The board ignored the restart request. Trying once more.")
+             touch_1200(port)
+         drive = wait_for("the %s drive" % BOOT_LABEL, lambda: find_boot_drives(), DRIVE_TIMEOUT_S)
+     if not drive:
+         say("  No bootloader drive appeared. The board is untouched if it is still listed by --list.")
+-        say("  README.md, \"When a board does not restart\", has the by-hand way.")
++        say("  README.md, \"A board does not restart\", has the by-hand way.")
+         return False
+     if len(drive) > 1:
+         say("  More than one bootloader drive (%s): cannot tell them apart. Stopped." % ", ".join(drive))
+@@ -414,6 +425,7 @@
+         for d in drives:
+             say("  %s" % d)
+         say("pyControl pyboard: %s" % (pyboard or "not found (or more than one)"))
++        say("Python %s, pyserial %s" % (sys.version.split()[0], serial.__version__))
+         return 0
+ 
+     image, version, manifest = load_image(args.uf2)
+--- /home/peter/sciserv/polidorop/mouse-joystick-fw-windows-test/payload/v1/mouse-joystick/README.md	2026-12-03 07:58:48.000000000 -0500
++++ /home/peter/sciserv/polidorop/mouse-joystick-fw-windows-test/payload/v2/mouse-joystick/README.md	2026-12-03 08:35:14.000000000 -0500
+@@ -3,7 +3,7 @@
+ > Created: 2026-12-02
+ 
+ The firmware image for the two mouse-joystick boards and the script that puts
+-it on them from the rig PC. No toolchain, no cable changes, about a minute per
++it on them from the rig PC. No toolchain, no cable changes, a few seconds per
+ board.
+ 
+ | File | What it is |
+@@ -30,18 +30,26 @@
+ 
+ ```bat
+ conda activate pycontrol
++F:
+ cd F:\repos\joystick-rig\firmware\mouse-joystick
+ python update_firmware.py --list
+ python update_firmware.py
+ ```
+ 
+-On the Mac the same four lines, with the path to this folder; if `pyserial`
+-is missing there, `python3 -m pip install pyserial`.
++The `F:` line is for the Command Prompt, where `cd` alone does not change
++drive: a prompt that opened on another drive stays there, and Python then
++answers `can't open file '...update_firmware.py'`. If `python` answers
++`Python was not found; run without arguments to install from the Microsoft
++Store`, the `pycontrol` environment is not active in that window.
++
++On the Mac the same lines without the `F:`, with the path to this folder; if
++`pyserial` is missing there, `python3 -m pip install pyserial`.
+ 
+ `--list` changes nothing. It should show two joystick boards with the serials
+ `E4654C159F404534` (left) and `E4654C159F274534` (right), no bootloader
+-drive, and the pyboard. Then the update, which asks once before it starts
+-(the port and drive names will differ):
++drive, the pyboard, and on its last line the Python and pyserial versions.
++Then the update, which asks once before it starts (the port and drive names
++will differ):
+ 
+ ```
+ Image mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2, firmware v1.0.2, checksum ok
+@@ -70,6 +78,8 @@
+ Read the versions back through the pyboard on COM5?
+ pyControl must NOT be connected to it: close the GUI or press Disconnect first.
+   [y/N] y
++
++Reading back through the pyboard on COM5
+   left  (port 1): serial E4654C159F404534  fw v1.0.2  travel -30.0 .. 0.0 deg
+   right (port 4): serial E4654C159F274534  fw v1.0.2  travel -30.0 .. 0.0 deg
+ 
+@@ -80,9 +90,14 @@
+ 1200 baud, which the firmware takes as "restart into the bootloader"; the
+ bootloader shows up as a small USB drive named `RPI-RP2`; the script copies
+ the image onto it; the board restarts on the new firmware and its serial
+-port comes back. While a board is in its bootloader Windows may show the
+-drive in Explorer and then complain that it was removed without ejecting,
+-and macOS says "Disk Not Ejected Properly". Both are the board restarting.
++port comes back. Each board took about four seconds on the Windows 11 PC
++this was tested on, and both boards with the read-back about ten. While a
++board is in its bootloader Windows may show the drive in Explorer and then
++complain that it was removed without ejecting, or show nothing at all (the
++test PC showed nothing), and macOS says "Disk Not Ejected Properly". All of
++that is the board restarting. Device Manager lists a board in its bootloader
++with an entry `RP2 Boot` that has no driver; it needs none, and nothing is
++to be installed.
+ 
+ **The read-back** is the proof. The boards print nothing on USB, so the
+ script asks each one for `id` and `limits` over its RJ-45, through the
+@@ -112,10 +127,12 @@
+ 
+ - **`No joystick board found on USB`**: a board's USB cable is out, or the
+   board is already in its bootloader (`--list` shows an `RPI-RP2` drive; see
+-  the next item but one).
++  "The copy did not finish" below).
+ - **A board does not restart** ("The board ignored the restart request",
+   then no drive). Two of the four boards have done this on some computers.
+-  Nothing has been written; the board still runs its old firmware. Run the
++  Nothing has been written; the board still runs its old firmware. If the
++  script adds that the board's port could not be opened, another program
++  holds it (a serial monitor, an IDE): close that program. Run the
+   script once more. If it still does not restart, put that board into its
+   bootloader by hand: unplug both its USB cable and its RJ-45 (the board is
+   powered through either), hold the BOOTSEL button (one of the two small
+@@ -133,6 +150,11 @@
+   pyControl holds the pyboard. If a version is not the expected one, the
+   line says so; run the update again for that board
+   (`--serial <its serial>`).
++- **`--list` takes many seconds**: its last line names the pyserial
++  version. pyserial 3.4 needs about ten seconds for each paired Bluetooth
++  serial port every time it lists the ports (measured on the test PC), and
++  the update lists the ports again and again while it waits for a board.
++  pyserial 3.5 does not: `python -m pip install --upgrade pyserial` in the environment.
+ - **macOS refuses to write to the drive**: allow the terminal access to
+   removable volumes (System Settings → Privacy & Security → Files and
+   Folders).
+@@ -149,11 +171,15 @@
+ boards updated with this script and no button, read-back correct, then
+ presents at −20°, −25° and −30° on each lever and −30.5° refused
+ (`mouse-joystick-firm/evidence/2026-12-02-0908-deskrig-travel-limit/`).
+-**The script had not been run on Windows or macOS when this was written**:
+-the drive detection and the serial handling on those two were written from
+-their documentation. The first run on the rig PC is that test; `--list`
+-first, and tell Peter what it printed if anything looks different from the
+-above.
++On the same desk rig from a Windows 11 laptop (Enterprise, build 26100;
++Python 3.12, pyserial 3.5) on 2026-12-03: three updates of both boards, one
++of them typed by hand in a Command Prompt, and one board brought back from
++its bootloader with `--bootsel`, no button, read-back correct every time
++(`mouse-joystick-firm/evidence/2026-12-03-0803-deskrig-windows-updater/`).
++**The script has not been run on macOS, on Windows 10, or in the rig PC's
++`pycontrol` environment**: the drive detection and the serial handling on
++macOS were written from its documentation. On the rig PC, `--list` first,
++and tell Peter what it printed if anything looks different from the above.
+ 
+ ## For whoever adds the next image
+ 

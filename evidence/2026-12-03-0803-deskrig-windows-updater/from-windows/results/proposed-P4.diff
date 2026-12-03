@@ -1,0 +1,37 @@
+diff --git a/firmware/mouse-joystick/README.md b/firmware/mouse-joystick/README.md
+index b481014..069d356 100644
+--- a/firmware/mouse-joystick/README.md
++++ b/firmware/mouse-joystick/README.md
+@@ -47,8 +47,9 @@ On the Mac the same four lines (no `/d`), with the path to this folder; if
+ 
+ `--list` changes nothing. It should show two joystick boards with the serials
+ `E4654C159F404534` (left) and `E4654C159F274534` (right), no bootloader
+-drive, and the pyboard. Then the update, which asks once before it starts
+-(the port and drive names will differ):
++drive, the pyboard, and on its last line the Python and pyserial versions.
++Then the update, which asks once before it starts (the port and drive names
++will differ):
+ 
+ ```
+ Image mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2, firmware v1.0.2, checksum ok
+diff --git a/firmware/mouse-joystick/update_firmware.py b/firmware/mouse-joystick/update_firmware.py
+index f774c51..26676c4 100644
+--- a/firmware/mouse-joystick/update_firmware.py
++++ b/firmware/mouse-joystick/update_firmware.py
+@@ -145,7 +145,7 @@ def find_boot_drives():
+ 
+ def wait_for(what, condition, timeout_s):
+     """Poll `condition` until it returns something true; None on timeout."""
+-    say("    waiting for %s " % what)
++    say("    waiting for %s" % what)
+     end = time.time() + timeout_s
+     while time.time() < end:
+         got = condition()
+@@ -414,6 +414,7 @@ def main():
+         for d in drives:
+             say("  %s" % d)
+         say("pyControl pyboard: %s" % (pyboard or "not found (or more than one)"))
++        say("Python %s, pyserial %s" % (sys.version.split()[0], serial.__version__))
+         return 0
+ 
+     image, version, manifest = load_image(args.uf2)

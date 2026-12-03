@@ -1,0 +1,143 @@
+[Not in the plan. A second venv (C:\Users\polidorop\jfw-test\venv34, same base Python) with pyserial 3.4, to see what the updater's discovery gets from the release before 3.5. Reads only: inventory.py, --list, --verify. Nothing is written to a board.]
+[pip install pyserial==3.4:]
+Collecting pyserial==3.4
+  Downloading pyserial-3.4-py2.py3-none-any.whl.metadata (1.6 kB)
+Downloading pyserial-3.4-py2.py3-none-any.whl (193 kB)
+Installing collected packages: pyserial
+Successfully installed pyserial-3.4
+
+PS C:\Users\polidorop\jfw-test\v1\mouse-joystick> & $PY34 "$T\tools\inventory.py"
+[started 2026-12-03 08:20:36.471 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv34\Scripts\python.exe" "C:\Users\polidorop\jfw-test\tools\inventory.py" > file 2>&1]
+python       3.12.15 | packaged by conda-forge | (main, Oct 13 2026, 16:44:09) [MSC v.1944 64 bit (AMD64)]
+executable   C:\Users\polidorop\jfw-test\venv34\Scripts\python.exe
+platform     Windows-11-10.0.26100-SP0
+pyserial     3.4
+stdout       encoding=utf-8 isatty=False
+
+serial ports: 7
+PORT COM10
+    vid            '0x2E8A'
+    pid            '0xF00A'
+    serial_number  'E4654C159F504534'
+    location       '1-2.2.1.1.3'
+    manufacturer   'Microsoft'
+    product        None
+    interface      None
+    description    'USB Serial Device (COM10)'
+    hwid           'USB VID:PID=2E8A:F00A SER=E4654C159F504534 LOCATION=1-2.2.1.1.3'
+PORT COM11
+    vid            '0x2E8A'
+    pid            '0xF00A'
+    serial_number  'E4654C159F234234'
+    location       '1-2.2.1.1.2'
+    manufacturer   'Microsoft'
+    product        None
+    interface      None
+    description    'USB Serial Device (COM11)'
+    hwid           'USB VID:PID=2E8A:F00A SER=E4654C159F234234 LOCATION=1-2.2.1.1.2'
+PORT COM4
+    vid            None
+    pid            None
+    serial_number  None
+    location       None
+    manufacturer   'Microsoft'
+    product        None
+    interface      None
+    description    'Standard Serial over Bluetooth link (COM4)'
+    hwid           'BTHENUM\\{00001101-0000-1000-8000-00805F9B34FB}_LOCALMFG&0000\\7&25FFA406&0&000000000000_00000000'
+PORT COM5
+    vid            None
+    pid            None
+    serial_number  None
+    location       None
+    manufacturer   'Microsoft'
+    product        None
+    interface      None
+    description    'Standard Serial over Bluetooth link (COM5)'
+    hwid           'BTHENUM\\{00001101-0000-1000-8000-00805F9B34FB}_VID&000100CD_PID&0123\\7&25FFA406&0&<bt-address-1>_C00000000'
+PORT COM7
+    vid            None
+    pid            None
+    serial_number  None
+    location       None
+    manufacturer   'Microsoft'
+    product        None
+    interface      None
+    description    'Standard Serial over Bluetooth link (COM7)'
+    hwid           'BTHENUM\\{00001101-0000-1000-8000-00805F9B34FB}_VID&0001005D_PID&223B\\7&25FFA406&0&<bt-address-2>_C00000000'
+PORT COM8
+    vid            None
+    pid            None
+    serial_number  None
+    location       None
+    manufacturer   'Microsoft'
+    product        None
+    interface      None
+    description    'Standard Serial over Bluetooth link (COM8)'
+    hwid           'BTHENUM\\{00001101-0000-1000-8000-00805F9B34FB}_LOCALMFG&0000\\7&25FFA406&0&000000000000_00000001'
+PORT COM9
+    vid            '0xF055'
+    pid            '0x9802'
+    serial_number  '3968348E3233'
+    location       '1-2.2.1.1.1'
+    manufacturer   'Microsoft'
+    product        None
+    interface      None
+    description    'USB Serial Device (COM9)'
+    hwid           'USB VID:PID=F055:9802 SER=3968348E3233 LOCATION=1-2.2.1.1.1'
+
+DRIVE C:\ type=3 (fixed) label_ok=1 label='OSDisk' answered in 0.001 s
+DRIVE D:\ type=2 (removable) label_ok=0 label='' answered in 0.003 s
+DRIVE E:\ type=2 (removable) label_ok=0 label='' answered in 0.002 s
+DRIVE U:\ type=4 (remote) label_ok=1 label='' answered in 0.007 s
+[exit code: 0; wall time: 21.10 s]
+
+PS C:\Users\polidorop\jfw-test\v1\mouse-joystick> & $PY34 update_firmware.py --list
+[started 2026-12-03 08:20:57.602 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv34\Scripts\python.exe" update_firmware.py --list > file 2>&1]
+Joystick boards running firmware: 2
+  E4654C159F234234  COM11
+  E4654C159F504534  COM10
+Boards in their bootloader (RPI-RP2 drives): 0
+pyControl pyboard: COM9
+[exit code: 0; wall time: 41.22 s]
+
+PS C:\Users\polidorop\jfw-test\v1\mouse-joystick> & $PY34 update_firmware.py --verify
+[started 2026-12-03 08:21:38.830 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv34\Scripts\python.exe" update_firmware.py --verify > file 2>&1]
+Image mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2, firmware v1.0.2, checksum ok
+
+Reading back through the pyboard on COM9
+  left  (port 1): serial E4654C159F504534  fw v1.0.2  travel -30.0 .. 0.0 deg
+  right (port 4): serial E4654C159F234234  fw v1.0.2  travel -30.0 .. 0.0 deg
+[exit code: 0; wall time: 63.96 s]
+
+[The three runs above took 21 s, 41 s and 64 s, where pyserial 3.5 takes 0.2 s to 2.5 s. time_comports.py (the Windows agent's own, a copy is beside this file) times pyserial's port listing port by port, first with pyserial 3.4, then with 3.5. It opens no port.]
+PS C:\Users\polidorop\jfw-test> & $PY34 "$T\time_comports.py"
+[started 2026-12-03 08:23:19.522 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv34\Scripts\python.exe" "C:\Users\polidorop\jfw-test\time_comports.py" > file 2>&1]
+pyserial 3.4 python 3.12.15
+COM7   reached after  10.32 s more   BTHENUM\{00001101-0000-1000-8000-00805F9B34FB}_VID&0001005D_PID&223B\7&25FFA406&0&<bt-address-2>_C00000000
+COM5   reached after  10.25 s more   BTHENUM\{00001101-0000-1000-8000-00805F9B34FB}_VID&000100CD_PID&0123\7&25FFA406&0&<bt-address-1>_C00000000
+COM4   reached after   0.00 s more   BTHENUM\{00001101-0000-1000-8000-00805F9B34FB}_LOCALMFG&0000\7&25FFA406&0&000000000000_00000000
+COM8   reached after   0.00 s more   BTHENUM\{00001101-0000-1000-8000-00805F9B34FB}_LOCALMFG&0000\7&25FFA406&0&000000000000_00000001
+COM9   reached after   0.01 s more   USB VID:PID=F055:9802 SER=3968348E3233 LOCATION=1-2.2.1.1.1
+COM10  reached after   0.00 s more   USB VID:PID=2E8A:F00A SER=E4654C159F504534 LOCATION=1-2.2.1.1.3
+COM11  reached after   0.00 s more   USB VID:PID=2E8A:F00A SER=E4654C159F234234 LOCATION=1-2.2.1.1.2
+end of the list after   0.01 s more
+one listing, total     20.60 s
+list_ports.comports()  20.53 s (second listing)
+[exit code: 0; wall time: 41.29 s]
+
+PS C:\Users\polidorop\jfw-test> & $PY "$T\time_comports.py"
+[started 2026-12-03 08:24:00.833 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" "C:\Users\polidorop\jfw-test\time_comports.py" > file 2>&1]
+pyserial 3.5 python 3.12.15
+COM7   reached after   0.01 s more   BTHENUM\{00001101-0000-1000-8000-00805F9B34FB}_VID&0001005D_PID&223B\7&25FFA406&0&<bt-address-2>_C00000000
+COM5   reached after   0.00 s more   BTHENUM\{00001101-0000-1000-8000-00805F9B34FB}_VID&000100CD_PID&0123\7&25FFA406&0&<bt-address-1>_C00000000
+COM4   reached after   0.00 s more   BTHENUM\{00001101-0000-1000-8000-00805F9B34FB}_LOCALMFG&0000\7&25FFA406&0&000000000000_00000000
+COM8   reached after   0.00 s more   BTHENUM\{00001101-0000-1000-8000-00805F9B34FB}_LOCALMFG&0000\7&25FFA406&0&000000000000_00000001
+COM9   reached after   0.00 s more   USB VID:PID=F055:9802 SER=3968348E3233 LOCATION=1-2.2.1.1.1
+COM10  reached after   0.00 s more   USB VID:PID=2E8A:F00A SER=E4654C159F504534 LOCATION=1-2.2.1.1.3
+COM11  reached after   0.00 s more   USB VID:PID=2E8A:F00A SER=E4654C159F234234 LOCATION=1-2.2.1.1.2
+end of the list after   0.00 s more
+one listing, total      0.01 s
+list_ports.comports()   0.01 s (second listing)
+[exit code: 0; wall time: 0.16 s]
+

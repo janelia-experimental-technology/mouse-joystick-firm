@@ -1,0 +1,9 @@
+PS C:\Users\polidorop\jfw-test\v1\mouse-joystick> & $PY update_firmware.py --list
+[started 2026-12-03 08:05:44.796 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" update_firmware.py --list > file 2>&1]
+Joystick boards running firmware: 2
+  E4654C159F234234  COM11
+  E4654C159F504534  COM10
+Boards in their bootloader (RPI-RP2 drives): 0
+pyControl pyboard: COM9
+[exit code: 0; wall time: 0.21 s]
+

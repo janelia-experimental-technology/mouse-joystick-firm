@@ -1,0 +1,54 @@
+Session start (local): 2026-12-03 08:05:27 -05:00
+Local test folder: C:\Users\polidorop\jfw-test
+Shell: Windows PowerShell 5.1.26100.7920 (powershell.exe, started by the agent harness, no console window); Python commands run as children of cmd.exe with output redirected to a file
+Python source: no python on PATH except the Microsoft Store stub (WindowsApps\python.exe, prints 'Python was not found'); no py launcher; no conda. Used the conda-forge Python 3.12.15 of an existing pixi environment (C:\Users\polidorop\Repositories\github\vault-cad-tools\.pixi\envs\default\python.exe) to make the venv C:\Users\polidorop\jfw-test\venv; pyserial installed into the venv with pip.
+
+PS C:\Users\polidorop\jfw-test> Get-CimInstance Win32_OperatingSystem | Format-List Caption, Version, BuildNumber, OSArchitecture
+
+
+Caption        : Microsoft Windows 11 Enterprise
+Version        : 10.0.26100
+BuildNumber    : 26100
+OSArchitecture : 64-bit
+
+
+
+
+PS C:\Users\polidorop\jfw-test> & $PY --version
+[started 2026-12-03 08:05:28.499 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" --version > file 2>&1]
+Python 3.12.15
+[exit code: 0; wall time: 0.11 s]
+
+PS C:\Users\polidorop\jfw-test> & $PY -c "import sys; print(sys.version); print(sys.executable); print(sys.base_prefix)"
+[started 2026-12-03 08:05:28.623 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" -c "import sys; print(sys.version); print(sys.executable); print(sys.base_prefix)" > file 2>&1]
+[exit code: 1; wall time: 0.03 s]
+
+PS C:\Users\polidorop\jfw-test> & $PY -m pip show pyserial
+[started 2026-12-03 08:05:28.714 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" -m pip show pyserial > file 2>&1]
+Name: pyserial
+Version: 3.5
+Summary: Python Serial Port Extension
+Home-page: https://github.com/pyserial/pyserial
+Author: Chris Liechti
+Author-email: cliechti@gmx.net
+License: BSD
+Location: C:\Users\polidorop\jfw-test\venv\Lib\site-packages
+Requires: 
+Required-by: 
+[exit code: 0; wall time: 0.55 s]
+
+PS C:\Users\polidorop\jfw-test> Get-FileHash -Algorithm SHA256 "$T\v1\mouse-joystick\*" | Format-Table Hash, Path -AutoSize
+
+Hash                                                             Path                                                                                               
+----                                                             ----                                                                                               
+21DC037985892E837D2A539677FFA6014745DAE997A53851B1D0D7D8360C8F6A C:\Users\polidorop\jfw-test\v1\mouse-joystick\firmware.json                                        
+DAC3A7D3A8C9D2E33392628225CAA97B31921F908C04F765D36D12657BB983D7 C:\Users\polidorop\jfw-test\v1\mouse-joystick\mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2
+443DF91F21FBFBE13704AA26CE19702813588458D7EDD46B5248DB8E84007FFC C:\Users\polidorop\jfw-test\v1\mouse-joystick\README.md                                            
+0E9F35DE0B5134830EA93F1BEAEA626FE85FE51111A19D6F25EC190E439A39F3 C:\Users\polidorop\jfw-test\v1\mouse-joystick\update_firmware.py                                   
+
+
+
+PS C:\Users\polidorop\jfw-test> git --version
+git version 2.53.0.windows.1
+
+[Note by the Windows agent: the '-c' command above exited 1 because of my harness's cmd.exe quoting ('is not recognized as an internal or external command'), not because of Python. The same facts are in 01-inventory.txt: python 3.12.15 packaged by conda-forge, executable the venv's python.exe.]

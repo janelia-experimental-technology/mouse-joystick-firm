@@ -1,0 +1,38 @@
+PS C:\Users\polidorop\jfw-test\v2\mouse-joystick> & $PY "$T\tools2\run_with_timestamps.py" "$T\v2\mouse-joystick" --yes
+[started 2026-12-03 08:37:17.591 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" "C:\Users\polidorop\jfw-test\tools2\run_with_timestamps.py" "C:\Users\polidorop\jfw-test\v2\mouse-joystick" --yes > file 2>&1]
+[   0.03] Image mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2, firmware v1.0.2, checksum ok
+[   0.03] 
+[   0.03] About to update 2 board(s), one at a time:
+[   0.03]   E4654C159F234234  COM11
+[   0.03]   E4654C159F504534  COM10
+[   0.03] Stop any running pyControl task first: a board restarts during its update and its
+[   0.03] motor is unpowered until a task raises the rail again.
+[   0.03] 
+[   0.03] Board E4654C159F234234 on COM11
+[   0.04]   restarting it into the bootloader
+[   0.05]   [touch_1200(COM11) returned "Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)"]
+[   0.05]     waiting for the RPI-RP2 drive
+[   0.57]   writing the image to F:\
+[   2.95]     waiting for the board to come back
+[   4.01]   back as E4654C159F234234 on COM11
+[   4.01] 
+[   4.01] Board E4654C159F504534 on COM10
+[   4.02]   restarting it into the bootloader
+[   4.03]   [touch_1200(COM10) returned "Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)"]
+[   4.03]     waiting for the RPI-RP2 drive
+[   4.55]   writing the image to F:\
+[   6.93]     waiting for the board to come back
+[   8.02]   back as E4654C159F504534 on COM10
+[   8.02] 
+[   8.02] Summary
+[   8.02]   E4654C159F234234  updated
+[   8.02]   E4654C159F504534  updated
+[   8.04] 
+[   8.04] Reading back through the pyboard on COM9
+[  10.10]   left  (port 1): serial E4654C159F504534  fw v1.0.2  travel -30.0 .. 0.0 deg
+[  10.10]   right (port 4): serial E4654C159F234234  fw v1.0.2  travel -30.0 .. 0.0 deg
+[  10.10] 
+[  10.10] Done. Record the version in setup_log.md (README.md has the entry to paste).
+[  10.10] exit: 0
+[exit code: 0; wall time: 10.30 s]
+

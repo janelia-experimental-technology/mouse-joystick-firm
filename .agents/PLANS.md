@@ -32,10 +32,16 @@ his Windows or macOS desktop through a pull request to `joystick-rig`.
   by Peter with `update_firmware.py`: `fw=v1.0.2`, travel -30..0 on both;
   one trial at -30 on each with the tagged image. Recorded in the evidence
   directory after the tag, so that addition is a follow-up commit.
-- [ ] The updater on Windows: Peter's laptop with the desk rig's three USB
-  cables, `--list` then the update, before the pull request. On a pass,
-  drop the "not run on Windows" caveats from the `joystick-rig` README, the
-  updater's docstring and the pull-request body.
+- [x] The updater on Windows (2026-12-03): Peter's Windows 11 laptop on the
+  desk rig's hub, an agent on the laptop running a written plan through a
+  shared folder, two rounds. Pass: five updates of both boards, the
+  `--bootsel` recovery, a held port refused with the reason, one board with
+  pyserial 3.4. The Windows code needed no change; the README's `cd F:\...`
+  did (a Command Prompt does not change drive with `cd`).
+  `evidence/2026-12-03-0803-deskrig-windows-updater/`. The caveats in the
+  `joystick-rig` README, the updater's docstring, the note and the
+  pull-request body now name what is left: macOS, Windows 10, the rig PC's
+  `pycontrol` environment.
 - [ ] Peter: commit the `joystick-rig` branch, push to his fork, open the
   pull request against `sourishmukh/joystick-rig` `main`.
 - [ ] At Rig 1: the updater's first run on Windows or macOS (`--list`
@@ -43,9 +49,17 @@ his Windows or macOS desktop through a pull request to `joystick-rig`.
 
 Open, none blocking the pull request:
 
-- The updater has run on Linux only. The Windows drive detection
-  (`GetVolumeInformationW`) and the macOS path (`/Volumes/RPI-RP2`) are
-  untested.
+- The updater's macOS path (`/Volumes/RPI-RP2`) is untested. The script as
+  it stands (sha256 3d627b41...) has run on Windows 11 only: its last change,
+  `touch_1200` returning the error text, has not run on Linux with a board.
+  One update at the desk when the hub is back closes that.
+- With pyserial 3.4 and Bluetooth serial ports a port listing takes 20 s on
+  Peter's laptop, and `wait_back` passed its 30 s timeout only because the
+  clock is checked before a look. A third such port would make the script
+  report "did not come back" about a board that is updated. Left alone: the
+  README says so, `--list` names the pyserial version, and 3.5 has been
+  current since 2020. Fix (one more look after the deadline) and retest if
+  the rig PC turns out to have 3.4.
 - Its README tells the researcher to hold "the BOOTSEL button (one of the
   two small side buttons; the other is reset)" for the by-hand fallback;
   which of SW601/SW602 it is, and whether they are marked, was not checked.

@@ -1,0 +1,9 @@
+PS C:\Users\polidorop\jfw-test\v1\mouse-joystick> & $PY update_firmware.py --verify
+[started 2026-12-03 08:05:45.021 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" update_firmware.py --verify > file 2>&1]
+Image mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2, firmware v1.0.2, checksum ok
+
+Reading back through the pyboard on COM9
+  left  (port 1): serial E4654C159F504534  fw v1.0.2  travel -30.0 .. 0.0 deg
+  right (port 4): serial E4654C159F234234  fw v1.0.2  travel -30.0 .. 0.0 deg
+[exit code: 0; wall time: 2.36 s]
+

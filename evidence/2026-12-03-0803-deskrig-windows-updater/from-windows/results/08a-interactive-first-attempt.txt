@@ -1,0 +1,14 @@
+[Note by the Windows agent: Peter opened a Command Prompt himself and typed the two lines of step 8 exactly as the plan gives them. The text between the two rules below is the whole window, pasted by him into the chat on 2026-12-03 and saved here unchanged. The updater did not start: see the note after the second rule.]
+--------------------------------------------------------------------------------
+Microsoft Windows [Version 10.0.26100.8037]
+(c) Microsoft Corporation. All rights reserved.
+
+U:\>cd %USERPROFILE%\jfw-test\v1\mouse-joystick
+
+U:\>%USERPROFILE%\jfw-test\venv\Scripts\python update_firmware.py
+C:\Users\polidorop\Repositories\github\vault-cad-tools\.pixi\envs\default\python.exe: can't open file 'U:\\update_firmware.py': [Errno 2] No such file or directory
+
+U:\>
+--------------------------------------------------------------------------------
+[Note by the Windows agent: nothing reached a board. The Command Prompt opened on U:\ and `cd` to a folder on C: did not leave U: (the prompt still reads U:\> after it): in cmd.exe, `cd` to another drive changes that drive's remembered folder but not the current drive; `cd /d` or typing `C:` is needed. Python was then asked for update_firmware.py in U:\ and did not find it. The path in the error is the base interpreter the venv's python.exe starts (the venv was made from a pixi environment's Python); that part is this laptop's test setup, not the payload.]
+[Why the prompt opened on U:\: on this laptop HOMEDRIVE=U: and HOMEPATH=\ (the institute maps the network home share to U:), and a Command Prompt started from the Start menu opens in %HOMEDRIVE%%HOMEPATH%. USERPROFILE is C:\Users\polidorop. Read from the environment by the Windows agent after the paste.]

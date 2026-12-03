@@ -1,0 +1,83 @@
+[setup done as in the plan: New-Item C:\Users\polidorop\jfw-test\gitcheck\src\firmware\mouse-joystick; Copy-Item payload\v1\mouse-joystick\* there; Copy-Item reference\gitattributes.txt to C:\Users\polidorop\jfw-test\gitcheck\src\.gitattributes]
+PS C:\Users\polidorop\jfw-test> git --version
+[started 2026-12-03 08:08:52.508 -05:00; run as: cmd /c "git" --version > file 2>&1]
+git version 2.53.0.windows.1
+[exit code: 0; wall time: 0.13 s]
+
+PS C:\Users\polidorop\jfw-test> git config --show-origin --get core.autocrlf   (not in the plan: what this laptop has configured)
+[started 2026-12-03 08:08:52.667 -05:00; run as: cmd /c "git" config --show-origin --get core.autocrlf > file 2>&1]
+file:C:/Program Files/Git/etc/gitconfig	true
+[exit code: 0; wall time: 0.14 s]
+
+PS C:\Users\polidorop\jfw-test> git -C "$G\src" init
+[started 2026-12-03 08:08:52.815 -05:00; run as: cmd /c "git" -C "C:\Users\polidorop\jfw-test\gitcheck\src" init > file 2>&1]
+Initialized empty Git repository in C:/Users/polidorop/jfw-test/gitcheck/src/.git/
+[exit code: 0; wall time: 0.31 s]
+
+PS C:\Users\polidorop\jfw-test> git -C "$G\src" -c core.autocrlf=true add -A
+[started 2026-12-03 08:08:53.127 -05:00; run as: cmd /c "git" -C "C:\Users\polidorop\jfw-test\gitcheck\src" -c core.autocrlf=true add -A > file 2>&1]
+warning: in the working copy of '.gitattributes', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firmware/mouse-joystick/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firmware/mouse-joystick/firmware.json', LF will be replaced by CRLF the next time Git touches it
+[exit code: 0; wall time: 0.18 s]
+
+PS C:\Users\polidorop\jfw-test> git -C "$G\src" -c core.autocrlf=true -c user.name=test -c user.email=test@example.invalid commit -m test
+[started 2026-12-03 08:08:53.308 -05:00; run as: cmd /c "git" -C "C:\Users\polidorop\jfw-test\gitcheck\src" -c core.autocrlf=true -c user.name=test -c user.email=test@example.invalid commit -m test > file 2>&1]
+[master (root-commit) e8df476] test
+ 5 files changed, 656 insertions(+)
+ create mode 100644 .gitattributes
+ create mode 100644 firmware/mouse-joystick/README.md
+ create mode 100644 firmware/mouse-joystick/firmware.json
+ create mode 100644 firmware/mouse-joystick/mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2
+ create mode 100644 firmware/mouse-joystick/update_firmware.py
+[exit code: 0; wall time: 0.30 s]
+
+PS C:\Users\polidorop\jfw-test> git -c core.autocrlf=true clone "$G\src" "$G\clone"
+[started 2026-12-03 08:08:53.614 -05:00; run as: cmd /c "git" -c core.autocrlf=true clone "C:\Users\polidorop\jfw-test\gitcheck\src" "C:\Users\polidorop\jfw-test\gitcheck\clone" > file 2>&1]
+Cloning into 'C:\Users\polidorop\jfw-test\gitcheck\clone'...
+done.
+[exit code: 0; wall time: 0.82 s]
+
+PS C:\Users\polidorop\jfw-test\gitcheck\clone\firmware\mouse-joystick> Get-FileHash -Algorithm SHA256 *.uf2
+
+
+Hash : DAC3A7D3A8C9D2E33392628225CAA97B31921F908C04F765D36D12657BB983D7
+Path : C:\Users\polidorop\jfw-test\gitcheck\clone\firmware\mouse-joystick\mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2
+
+
+
+
+PS C:\Users\polidorop\jfw-test\gitcheck\clone\firmware\mouse-joystick> & $PY update_firmware.py --list
+[started 2026-12-03 08:08:54.516 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" update_firmware.py --list > file 2>&1]
+Joystick boards running firmware: 2
+  E4654C159F234234  COM11
+  E4654C159F504534  COM10
+Boards in their bootloader (RPI-RP2 drives): 0
+pyControl pyboard: COM9
+[exit code: 0; wall time: 0.20 s]
+
+PS C:\Users\polidorop\jfw-test\gitcheck\clone\firmware\mouse-joystick> & $PY update_firmware.py --verify
+[started 2026-12-03 08:08:54.722 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" update_firmware.py --verify > file 2>&1]
+Image mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2, firmware v1.0.2, checksum ok
+
+Reading back through the pyboard on COM9
+  left  (port 1): serial E4654C159F504534  fw v1.0.2  travel -30.0 .. 0.0 deg
+  right (port 4): serial E4654C159F234234  fw v1.0.2  travel -30.0 .. 0.0 deg
+[exit code: 0; wall time: 2.46 s]
+
+[line endings in the clone, counted from the bytes (not in the plan's command list):]
+firmware.json: 403 bytes, CRLF lines 10, bare-LF lines 0
+mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2: 287232 bytes, CRLF lines 1, bare-LF lines 1873
+README.md: 7858 bytes, CRLF lines 168, bare-LF lines 0
+update_firmware.py: 19386 bytes, CRLF lines 0, bare-LF lines 473
+PS C:\Users\polidorop\jfw-test\gitcheck\clone\firmware\mouse-joystick> Get-FileHash -Algorithm SHA256 *   (clone, all four files)
+
+Hash                                                             File                                                 
+----                                                             ----                                                 
+1E426EAFDBA2397111434E0733DAA5A57B7FFB74285CAB3C15362CDE4871C4B9 firmware.json                                        
+DAC3A7D3A8C9D2E33392628225CAA97B31921F908C04F765D36D12657BB983D7 mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2
+3D79AFDA4629C40D1396634DEC968B0FFE5B8FED91C7BAACA2CC43665E84F508 README.md                                            
+0E9F35DE0B5134830EA93F1BEAEA626FE85FE51111A19D6F25EC190E439A39F3 update_firmware.py                                   
+
+
+

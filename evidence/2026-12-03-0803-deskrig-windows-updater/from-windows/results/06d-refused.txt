@@ -1,0 +1,16 @@
+PS C:\Users\polidorop\jfw-test\v1\mouse-joystick> & $PY update_firmware.py --yes
+[started 2026-12-03 08:08:06.847 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" update_firmware.py --yes > file 2>&1]
+Image mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2, firmware v1.0.2, checksum ok
+An RPI-RP2 drive is already present (F:\): a board is in its bootloader.
+Finish that one first: python update_firmware.py --bootsel
+[exit code: 1; wall time: 0.20 s]
+
+PS C:\Users\polidorop\jfw-test\v1\mouse-joystick> & $PY update_firmware.py --list
+[started 2026-12-03 08:08:07.052 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" update_firmware.py --list > file 2>&1]
+Joystick boards running firmware: 1
+  E4654C159F504534  COM10
+Boards in their bootloader (RPI-RP2 drives): 1
+  F:\
+pyControl pyboard: COM9
+[exit code: 0; wall time: 0.19 s]
+

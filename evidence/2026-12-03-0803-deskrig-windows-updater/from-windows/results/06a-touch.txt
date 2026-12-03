@@ -1,0 +1,9 @@
+PS C:\Users\polidorop\jfw-test\v1\mouse-joystick> & $PY "$T\tools\touch_one_board.py" "$T\v1\mouse-joystick"
+[started 2026-12-03 08:08:01.567 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" "C:\Users\polidorop\jfw-test\tools\touch_one_board.py" "C:\Users\polidorop\jfw-test\v1\mouse-joystick" > file 2>&1]
+boards running firmware before: [('E4654C159F234234', 'COM11'), ('E4654C159F504534', 'COM10')]
+touching E4654C159F234234 on COM11 at 1200 baud
+serial port gone after 0.0 s
+bootloader drive ['F:\\'] after 0.5 s
+boards running firmware after: [('E4654C159F504534', 'COM10')]
+[exit code: 0; wall time: 0.70 s]
+

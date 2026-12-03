@@ -1,0 +1,48 @@
+[Note by the Windows agent: Peter's second attempt at step 8, in a Command Prompt he opened himself, with `cd /d` in place of the plan's `cd` (see 08a-interactive-first-attempt.txt for why). Peter typed both command lines and both `y` answers. The text between the two rules is the whole window, pasted by him into the chat on 2026-12-03 and saved here unchanged.]
+--------------------------------------------------------------------------------
+Microsoft Windows [Version 10.0.26100.8037]
+(c) Microsoft Corporation. All rights reserved.
+
+U:\>cd /d %USERPROFILE%\jfw-test\v1\mouse-joystick
+
+C:\Users\polidorop\jfw-test\v1\mouse-joystick>%USERPROFILE%\jfw-test\venv\Scripts\python update_firmware.py
+Image mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2, firmware v1.0.2, checksum ok
+
+About to update 2 board(s), one at a time:
+  E4654C159F234234  COM11
+  E4654C159F504534  COM10
+Stop any running pyControl task first: a board restarts during its update and its
+motor is unpowered until a task raises the rail again.
+Start? [y/N] y
+
+Board E4654C159F234234 on COM11
+  restarting it into the bootloader
+    waiting for the RPI-RP2 drive
+  writing the image to F:\
+    waiting for the board to come back
+  back as E4654C159F234234 on COM11
+
+Board E4654C159F504534 on COM10
+  restarting it into the bootloader
+    waiting for the RPI-RP2 drive
+  writing the image to F:\
+    waiting for the board to come back
+  back as E4654C159F504534 on COM10
+
+Summary
+  E4654C159F234234  updated
+  E4654C159F504534  updated
+
+Read the versions back through the pyboard on COM9?
+pyControl must NOT be connected to it: close the GUI or press Disconnect first.
+  [y/N] y
+
+Reading back through the pyboard on COM9
+  left  (port 1): serial E4654C159F504534  fw v1.0.2  travel -30.0 .. 0.0 deg
+  right (port 4): serial E4654C159F234234  fw v1.0.2  travel -30.0 .. 0.0 deg
+
+Done. Record the version in setup_log.md (README.md has the entry to paste).
+
+C:\Users\polidorop\jfw-test\v1\mouse-joystick>
+--------------------------------------------------------------------------------
+[Note by the Windows agent: no exit code is in the window (Peter was not asked to type `echo %ERRORLEVEL%`). The run printed `Done.`, which the script prints only on the path that returns 0.]

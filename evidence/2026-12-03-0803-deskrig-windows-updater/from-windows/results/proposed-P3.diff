@@ -1,0 +1,37 @@
+diff --git a/firmware/mouse-joystick/README.md b/firmware/mouse-joystick/README.md
+index 2b91921..b481014 100644
+--- a/firmware/mouse-joystick/README.md
++++ b/firmware/mouse-joystick/README.md
+@@ -162,9 +162,12 @@ On Peter's desk rig (two v1.0 boards, a pyboard, Linux) on 2026-12-02: both
+ boards updated with this script and no button, read-back correct, then
+ presents at −20°, −25° and −30° on each lever and −30.5° refused
+ (`mouse-joystick-firm/evidence/2026-12-02-0908-deskrig-travel-limit/`).
+-**The script had not been run on Windows or macOS when this was written**:
+-the drive detection and the serial handling on those two were written from
+-their documentation. The first run on the rig PC is that test; `--list`
++On the same desk rig from a Windows 11 laptop (Enterprise, build 26100;
++Python 3.12, pyserial 3.5) on 2026-12-03: three updates of both boards, one
++of them typed by hand in a Command Prompt, and one board brought back from
++its bootloader with `--bootsel`, no button, read-back correct every time.
++**The script has not been run on macOS**: the drive detection and the serial
++handling there were written from its documentation. On the rig PC, `--list`
+ first, and tell Peter what it printed if anything looks different from the
+ above.
+ 
+diff --git a/firmware/mouse-joystick/update_firmware.py b/firmware/mouse-joystick/update_firmware.py
+index 619a6cb..f774c51 100644
+--- a/firmware/mouse-joystick/update_firmware.py
++++ b/firmware/mouse-joystick/update_firmware.py
+@@ -33,9 +33,9 @@ motors are unpowered from the restart until a task raises the rail again.
+     --yes               do not ask before starting
+ 
+ README.md in this folder has the procedure, what to expect, and what to do
+-when a board does not answer the touch. Tested on Linux at the desk rig
+-(2026-12-02); the Windows and macOS paths were written from the platform
+-documentation and had not been run when this was committed.
++when a board does not answer the touch. Tested at the desk rig on Linux
++(2026-12-02) and on Windows 11 (2026-12-03); the macOS path was written from
++the platform documentation and has not been run.
+ ===============================================================================
+ """
+ 

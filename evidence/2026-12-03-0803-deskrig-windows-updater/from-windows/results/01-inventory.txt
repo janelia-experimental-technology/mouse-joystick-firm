@@ -1,0 +1,96 @@
+PS C:\Users\polidorop\jfw-test> & $PY "$T\tools\inventory.py"
+[started 2026-12-03 08:05:29.421 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" "C:\Users\polidorop\jfw-test\tools\inventory.py" > file 2>&1]
+python       3.12.15 | packaged by conda-forge | (main, Oct 13 2026, 16:44:09) [MSC v.1944 64 bit (AMD64)]
+executable   C:\Users\polidorop\jfw-test\venv\Scripts\python.exe
+platform     Windows-11-10.0.26100-SP0
+pyserial     3.5
+stdout       encoding=utf-8 isatty=False
+
+serial ports: 7
+PORT COM10
+    vid            '0x2E8A'
+    pid            '0xF00A'
+    serial_number  'E4654C159F504534'
+    location       '1-2.2.1.1.3'
+    manufacturer   'Microsoft'
+    product        None
+    interface      None
+    description    'USB Serial Device (COM10)'
+    hwid           'USB VID:PID=2E8A:F00A SER=E4654C159F504534 LOCATION=1-2.2.1.1.3'
+PORT COM11
+    vid            '0x2E8A'
+    pid            '0xF00A'
+    serial_number  'E4654C159F234234'
+    location       '1-2.2.1.1.2'
+    manufacturer   'Microsoft'
+    product        None
+    interface      None
+    description    'USB Serial Device (COM11)'
+    hwid           'USB VID:PID=2E8A:F00A SER=E4654C159F234234 LOCATION=1-2.2.1.1.2'
+PORT COM4
+    vid            None
+    pid            None
+    serial_number  None
+    location       None
+    manufacturer   'Microsoft'
+    product        None
+    interface      None
+    description    'Standard Serial over Bluetooth link (COM4)'
+    hwid           'BTHENUM\\{00001101-0000-1000-8000-00805F9B34FB}_LOCALMFG&0000\\7&25FFA406&0&000000000000_00000000'
+PORT COM5
+    vid            None
+    pid            None
+    serial_number  None
+    location       None
+    manufacturer   'Microsoft'
+    product        None
+    interface      None
+    description    'Standard Serial over Bluetooth link (COM5)'
+    hwid           'BTHENUM\\{00001101-0000-1000-8000-00805F9B34FB}_VID&000100CD_PID&0123\\7&25FFA406&0&<bt-address-1>_C00000000'
+PORT COM7
+    vid            None
+    pid            None
+    serial_number  None
+    location       None
+    manufacturer   'Microsoft'
+    product        None
+    interface      None
+    description    'Standard Serial over Bluetooth link (COM7)'
+    hwid           'BTHENUM\\{00001101-0000-1000-8000-00805F9B34FB}_VID&0001005D_PID&223B\\7&25FFA406&0&<bt-address-2>_C00000000'
+PORT COM8
+    vid            None
+    pid            None
+    serial_number  None
+    location       None
+    manufacturer   'Microsoft'
+    product        None
+    interface      None
+    description    'Standard Serial over Bluetooth link (COM8)'
+    hwid           'BTHENUM\\{00001101-0000-1000-8000-00805F9B34FB}_LOCALMFG&0000\\7&25FFA406&0&000000000000_00000001'
+PORT COM9
+    vid            '0xF055'
+    pid            '0x9802'
+    serial_number  '3968348E3233'
+    location       '1-2.2.1.1.1'
+    manufacturer   'Microsoft'
+    product        None
+    interface      None
+    description    'USB Serial Device (COM9)'
+    hwid           'USB VID:PID=F055:9802 SER=3968348E3233 LOCATION=1-2.2.1.1.1'
+
+DRIVE C:\ type=3 (fixed) label_ok=1 label='OSDisk' answered in 0.000 s
+DRIVE D:\ type=2 (removable) label_ok=0 label='' answered in 0.001 s
+DRIVE E:\ type=2 (removable) label_ok=0 label='' answered in 0.003 s
+DRIVE U:\ type=4 (remote) label_ok=1 label='' answered in 0.000 s
+[exit code: 0; wall time: 0.42 s]
+
+PS C:\Users\polidorop\jfw-test> Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match 'VID_2E8A|VID_F055' } | Format-Table -AutoSize Status, Class, FriendlyName, InstanceId
+
+Status Class FriendlyName              InstanceId                            
+------ ----- ------------              ----------                            
+OK     Ports USB Serial Device (COM10) USB\VID_2E8A&PID_F00A\E4654C159F504534
+OK     Ports USB Serial Device (COM11) USB\VID_2E8A&PID_F00A\E4654C159F234234
+OK     Ports USB Serial Device (COM9)  USB\VID_F055&PID_9802\3968348E3233    
+
+
+

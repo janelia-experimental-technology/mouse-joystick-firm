@@ -1,0 +1,38 @@
+PS C:\Users\polidorop\jfw-test\v2\mouse-joystick> & $PY34 "$T\tools2\run_with_timestamps.py" "$T\v2\mouse-joystick" --serial E4654C159F504534 --yes
+[started 2026-12-03 08:39:43.225 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv34\Scripts\python.exe" "C:\Users\polidorop\jfw-test\tools2\run_with_timestamps.py" "C:\Users\polidorop\jfw-test\v2\mouse-joystick" --serial E4654C159F504534 --yes > file 2>&1]
+[  41.14] Image mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2, firmware v1.0.2, checksum ok
+[  41.14] 
+[  41.14] About to update 1 board(s), one at a time:
+[  41.14]   E4654C159F504534  COM10
+[  41.14] Stop any running pyControl task first: a board restarts during its update and its
+[  41.14] motor is unpowered until a task raises the rail again.
+[  41.14] 
+[  41.14] Board E4654C159F504534 on COM10
+[  41.15]   restarting it into the bootloader
+[  41.16]   [touch_1200(COM10) returned "Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31)"]
+[  41.16]     waiting for the RPI-RP2 drive
+[  41.68]   writing the image to F:\
+[  44.08]     waiting for the board to come back
+[  85.98]   back as E4654C159F504534 on COM10
+[  85.98] 
+[  85.98] Summary
+[  85.98]   E4654C159F504534  updated
+[ 106.50] 
+[ 106.50] Reading back through the pyboard on COM9
+[ 108.67]   left  (port 1): serial E4654C159F504534  fw v1.0.2  travel -30.0 .. 0.0 deg
+[ 108.67]   right (port 4): serial E4654C159F234234  fw v1.0.2  travel -30.0 .. 0.0 deg
+[ 108.67] 
+[ 108.67] Done. Record the version in setup_log.md (README.md has the entry to paste).
+[ 108.67] exit: 0
+[exit code: 0; wall time: 108.88 s]
+
+PS C:\Users\polidorop\jfw-test\v2\mouse-joystick> & $PY update_firmware.py --list   (not in the plan: the state after F, with pyserial 3.5)
+[started 2026-12-03 08:41:32.138 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" update_firmware.py --list > file 2>&1]
+Joystick boards running firmware: 2
+  E4654C159F234234  COM11
+  E4654C159F504534  COM10
+Boards in their bootloader (RPI-RP2 drives): 0
+pyControl pyboard: COM9
+Python 3.12.15, pyserial 3.5
+[exit code: 0; wall time: 0.20 s]
+

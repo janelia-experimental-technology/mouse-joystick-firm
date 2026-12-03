@@ -1,0 +1,35 @@
+Round 2 started (local): 2026-12-03 08:36:58 -05:00
+[Copied payload\v2\mouse-joystick to C:\Users\polidorop\jfw-test\v2\mouse-joystick and tools to C:\Users\polidorop\jfw-test\tools2, as in step A.]
+PS C:\Users\polidorop\jfw-test\v2\mouse-joystick> Get-FileHash -Algorithm SHA256 "$T\v2\mouse-joystick\*" | Format-Table Hash, Path -AutoSize
+
+Hash                                                             Path                                                                                               
+----                                                             ----                                                                                               
+21DC037985892E837D2A539677FFA6014745DAE997A53851B1D0D7D8360C8F6A C:\Users\polidorop\jfw-test\v2\mouse-joystick\firmware.json                                        
+DAC3A7D3A8C9D2E33392628225CAA97B31921F908C04F765D36D12657BB983D7 C:\Users\polidorop\jfw-test\v2\mouse-joystick\mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2
+8907C164AB1072331728B9E11F1353BB7BA3E760D03B673A51B896BA15DC8F0A C:\Users\polidorop\jfw-test\v2\mouse-joystick\README.md                                            
+3D627B41C4E312998AC3F123FE1676B83D24EFDCC86A7844EFE1FF54AECEBD8C C:\Users\polidorop\jfw-test\v2\mouse-joystick\update_firmware.py                                   
+
+
+
+[payload\v2\SHA256SUMS.txt:]
+8907c164ab1072331728b9e11f1353bb7ba3e760d03b673a51b896ba15dc8f0a  README.md
+21dc037985892e837d2a539677ffa6014745dae997a53851b1d0d7d8360c8f6a  firmware.json
+3d627b41c4e312998ac3f123fe1676b83d24efdcc86a7844efe1ff54aecebd8c  update_firmware.py
+dac3a7d3a8c9d2e33392628225caa97b31921f908c04f765d36d12657bb983d7  mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2
+
+[compared, case aside:]
+firmware.json: equal
+mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2: equal
+README.md: equal
+update_firmware.py: equal
+PS C:\Users\polidorop\jfw-test\v2\mouse-joystick> Get-FileHash -Algorithm SHA256 "$T\tools2\*"   (not in the plan: the tools as copied)
+
+Hash                                                             File                  
+----                                                             ----                  
+C155B32230AEB8A4147A7613CF9DFDE415E755E8FD422BAA83F41244EF6E814F hold_port.py          
+3C06C412D02E864DAEB8702EF8DB85616DFE23CFE8F5B6088ABBE5702DFA0C8F inventory.py          
+DCACC53BB509FB8C005897BFFDE06C6DB3AB0040307D6240994E5B4EEA5BD6C6 run_with_timestamps.py
+BB15348CB1C3101743AFDDB9A52471830FFED29F668183553F237F7237D53693 touch_one_board.py    
+
+
+

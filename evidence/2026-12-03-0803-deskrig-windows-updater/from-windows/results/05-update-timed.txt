@@ -1,0 +1,36 @@
+PS C:\Users\polidorop\jfw-test\v1\mouse-joystick> & $PY "$T\tools\run_with_timestamps.py" "$T\v1\mouse-joystick" --yes
+[started 2026-12-03 08:07:41.002 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" "C:\Users\polidorop\jfw-test\tools\run_with_timestamps.py" "C:\Users\polidorop\jfw-test\v1\mouse-joystick" --yes > file 2>&1]
+[   0.03] Image mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2, firmware v1.0.2, checksum ok
+[   0.03] 
+[   0.03] About to update 2 board(s), one at a time:
+[   0.03]   E4654C159F234234  COM11
+[   0.03]   E4654C159F504534  COM10
+[   0.03] Stop any running pyControl task first: a board restarts during its update and its
+[   0.03] motor is unpowered until a task raises the rail again.
+[   0.03] 
+[   0.03] Board E4654C159F234234 on COM11
+[   0.04]   restarting it into the bootloader
+[   0.05]     waiting for the RPI-RP2 drive 
+[   0.57]   writing the image to F:\
+[   2.95]     waiting for the board to come back 
+[   4.02]   back as E4654C159F234234 on COM11
+[   4.02] 
+[   4.02] Board E4654C159F504534 on COM10
+[   4.03]   restarting it into the bootloader
+[   4.04]     waiting for the RPI-RP2 drive 
+[   4.56]   writing the image to F:\
+[   6.94]     waiting for the board to come back 
+[   8.00]   back as E4654C159F504534 on COM10
+[   8.00] 
+[   8.00] Summary
+[   8.00]   E4654C159F234234  updated
+[   8.00]   E4654C159F504534  updated
+[   8.01] 
+[   8.01] Reading back through the pyboard on COM9
+[  10.15]   left  (port 1): serial E4654C159F504534  fw v1.0.2  travel -30.0 .. 0.0 deg
+[  10.15]   right (port 4): serial E4654C159F234234  fw v1.0.2  travel -30.0 .. 0.0 deg
+[  10.15] 
+[  10.15] Done. Record the version in setup_log.md (README.md has the entry to paste).
+[  10.15] exit: 0
+[exit code: 0; wall time: 10.34 s]
+

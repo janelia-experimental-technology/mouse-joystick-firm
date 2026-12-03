@@ -1,0 +1,53 @@
+[The holder, started in the background by Start-Process at 08:37:27.921 with its output sent to a file:]
+PS C:\Users\polidorop\jfw-test\v2\mouse-joystick> & $PY "$T\tools2\hold_port.py" "$T\v2\mouse-joystick" E4654C159F234234 120     # in the background
+[its output so far, read at 08:37:28.158:]
+holding COM11 (E4654C159F234234) for 120 s
+
+PS C:\Users\polidorop\jfw-test\v2\mouse-joystick> & $PY update_firmware.py --serial E4654C159F234234 --yes
+[started 2026-12-03 08:37:28.160 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" update_firmware.py --serial E4654C159F234234 --yes > file 2>&1]
+Image mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2, firmware v1.0.2, checksum ok
+
+About to update 1 board(s), one at a time:
+  E4654C159F234234  COM11
+Stop any running pyControl task first: a board restarts during its update and its
+motor is unpowered until a task raises the rail again.
+
+Board E4654C159F234234 on COM11
+  restarting it into the bootloader
+    waiting for the RPI-RP2 drive
+  The board did not restart, and its port could not be opened:
+    could not open port 'COM11': PermissionError(13, 'Access is denied.', None, 5)
+  If another program has COM11 open, close it. Trying once more.
+    waiting for the RPI-RP2 drive
+  No bootloader drive appeared. The board is untouched if it is still listed by --list.
+  README.md, "A board does not restart", has the by-hand way.
+
+Summary
+  E4654C159F234234  NOT updated
+[exit code: 1; wall time: 72.53 s]
+
+PS C:\Users\polidorop\jfw-test\v2\mouse-joystick> & $PY update_firmware.py --list
+[started 2026-12-03 08:38:40.701 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" update_firmware.py --list > file 2>&1]
+Joystick boards running firmware: 2
+  E4654C159F234234  COM11
+  E4654C159F504534  COM10
+Boards in their bootloader (RPI-RP2 drives): 0
+pyControl pyboard: COM9
+Python 3.12.15, pyserial 3.5
+[exit code: 0; wall time: 0.20 s]
+
+[holder running: True, read at 08:38:40.903; waiting for it to end]
+[The holder ended at about 08:39:28.116, exit code . Its whole output (stdout, then stderr):]
+holding COM11 (E4654C159F234234) for 120 s
+released COM11
+
+PS C:\Users\polidorop\jfw-test\v2\mouse-joystick> & $PY update_firmware.py --verify
+[started 2026-12-03 08:39:28.120 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" update_firmware.py --verify > file 2>&1]
+Image mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2, firmware v1.0.2, checksum ok
+
+Reading back through the pyboard on COM9
+  left  (port 1): serial E4654C159F504534  fw v1.0.2  travel -30.0 .. 0.0 deg
+  right (port 4): serial E4654C159F234234  fw v1.0.2  travel -30.0 .. 0.0 deg
+[exit code: 0; wall time: 2.47 s]
+
+[Note by the Windows agent: the holder's exit code is blank above because my harness did not capture it (Start-Process -PassThru in Windows PowerShell 5.1); it printed 'released COM11' and ended by itself after its 120 s.]

@@ -1,0 +1,124 @@
+Desk rig on Windows: the rig-PC firmware updater (joystick-rig firmware/mouse-joystick/
+update_firmware.py) run on Windows for the first time. Peter's Windows 11 laptop, 2026-12-03,
+round 1 08:03-08:30 local, round 2 08:36-09:03.
+why: the researcher will update Rig 1's two boards himself from a Windows desktop, through a
+  pull request to joystick-rig. Until today the updater's Windows code (finding the bootloader
+  drive through kernel32, the 1200 baud touch and the copy as Windows does them) had never run.
+  The pull request waited for this.
+who did what: two agents and Peter. The agent on the desk computer (Linux; it wrote the updater
+  and this file) could not reach the hardware: Peter moved the desk rig's USB hub to the laptop
+  at about 07:53 (Windows' first-install time for the boards). An agent on the laptop ran the test from a written plan and reported in writing.
+  Peter was at the laptop, answered its questions, watched the screen and typed step 8 himself.
+  The agents exchanged files through a folder on a network share; brief/, from-linux/ and
+  from-windows/ here are that folder as it was. Everything under from-windows/ is the laptop
+  agent's text and output. I read every results file against its report and found them to
+  agree.
+this copy: CR removed from line ends, and the addresses of two Bluetooth devices paired with the
+  laptop, which appear in the hardware ids of COM5 and COM7, replaced by <bt-address-1> and
+  <bt-address-2>. Nothing else is changed. The time in the header of from-linux/001 (08:10) and
+  of 002 (08:40) is wrong; the files were posted at 08:01 and 08:36.
+firmware: v1.0.2 (the tag, 9bcb680) on both boards before and after. The image written is the
+  release image, sha256 dac3a7d3...83d7, the one the boards already ran. No firmware change in
+  this session.
+updater under test, round 1: payload v1 = the joystick-rig working tree at 07:58
+  (scripts/update_firmware.v1.py, sha256 0e9f35de...39f3; payload-v1.SHA256SUMS.txt). It differs
+  from the copy run on Linux on 2026-12-02 by one change made at 07:55 and not run anywhere
+  before this session: _windows_boot_drives() asks only removable and fixed drives for their
+  label (a mapped network drive can block for seconds, and the laptop has one).
+host: Windows 11 Enterprise 10.0.26100, 64-bit; Python 3.12.15 (conda-forge build) in a venv;
+  pyserial 3.5. The agent's runs in PowerShell 5.1 with output redirected to a file, Peter's in
+  cmd.exe. Hub through a dock, four hubs deep. COM10 = board 8, unit C, left, E4654C159F504534,
+  Breakout port 1; COM11 = board 9, unit D, right, E4654C159F234234, port 4; pyboard
+  3968348E3233 on COM9. The bootloader drive was F:\ every time. Whether 36 V was on was not
+  recorded. No task ran, nothing moved, no logic-analyzer capture.
+round 1 (from-linux/001-test-plan.md; from-windows/001-report.md; from-windows/results/):
+  08:05 00, 01: the four hashes equal. pyserial lists both boards with their serials and the
+        pyboard (VID F055, PID 9802). On Windows a board running firmware is one device node,
+        USB\VID_2E8A&PID_F00A\<serial>, class Ports, usbser.inf, not composite. Four Bluetooth
+        serial ports with no VID are ignored.
+  08:05 02 --list 0.21 s. 03 --verify 2.36 s: left fw v1.0.2, right fw v1.0.2, travel
+        -30.0 .. 0.0 on both.
+  08:07 04 the update of record, --yes: both boards updated, read-back correct, Done., exit code
+        0, 10.35 s. This was the laptop's first RP2040 bootloader (FirstInstallDate 08:07:04);
+        no driver was asked for and it cost no measurable time. Peter saw nothing on the screen
+        (AutoPlay is off by machine policy on this laptop).
+  08:07 05 the same with elapsed times: per board 0.53 s from the touch to the drive, 2.38 s for
+        the copy, 1.07 s until the board was back; read-back 2.14 s; 10.15 s in all.
+  08:08 06 the recovery path with no button: touch only (06a: port gone at once, F:\ after
+        0.5 s); the drive is type 2, removable, label RPI-RP2 (06b; the bootloader is
+        USB\VID_2E8A&PID_0003 with a mass-storage interface and an "RP2 Boot" interface that has
+        no driver and shows Status Error, with no dialog); --list shows 1 board and 1 drive
+        (06c); the update refuses, exit code 1, nothing written (06d); --bootsel --yes writes
+        F:\ and the board is back as E4654C159F234234 on COM11, read-back correct (06e).
+  08:08 07 through git: a clone with core.autocrlf=true and the repository's .gitattributes
+        leaves the .uf2 byte-identical and update_firmware.py with LF; firmware.json and
+        README.md get CRLF; checksum ok, --list and --verify as before.
+  08:11 08a Peter, in a Command Prompt, the plan's two lines: the prompt opens on U:\ (a network
+        home drive), `cd` to a folder on C: does not change drive in cmd.exe, and Python answers
+        "can't open file 'U:\\update_firmware.py'". Nothing reached a board. The payload README's
+        `cd F:\...` line fails the same way from any other drive. THE FINDING OF THE SESSION.
+  08:15 08 Peter again with `cd /d`: both questions shown and answered y, both boards updated,
+        read-back correct, Done.
+  08:20 x1-x5, not in the plan, reads only: Windows' device records and the AutoPlay policy;
+        `cd` across drives in cmd.exe and PowerShell (`cd /d` is an error in PowerShell; a line
+        `C:` then `cd` works in both); pyserial 3.4 in a second venv: one comports() takes
+        20.6 s, 10.3 s for each Bluetooth port whose hardware id carries a remote address, so
+        --list took 41 s and --verify 64 s (3.5: 0.01 s per listing); the updater by its full
+        path from U:\; the laptop agent's proposed changes run for reads.
+  08:30 09 end state: both boards fw v1.0.2, travel -30.0 .. 0.0, no bootloader drive.
+  writes in round 1: right board 4 (steps 4, 5, 6e, 8), left board 3 (4, 5, 8), every one read
+  back as v1.0.2.
+result of round 1: PASS WITH FINDINGS. The Windows code needed no change. The README's command
+  lines did.
+what changed because of it (payload-v2-CHANGES-from-v1.diff; scripts/update_firmware.v2.py):
+  README and docstring: a line `F:` before the `cd`; what the Microsoft Store stub's message
+  means; "a few seconds per board" for "about a minute"; the two lines missing from the sample
+  output; Windows may show nothing; the RP2 Boot entry needs no driver; a slow --list means
+  pyserial 3.4; where it was tested. Script: --list ends with the Python and pyserial versions;
+  touch_1200 returns the error text instead of dropping it and flash_board prints it when the
+  board is still listed after the first wait (a port held by another program); the message
+  names the README item by its real title; a trailing space.
+not tested in round 1: conda's `pycontrol` environment (none on the laptop), Windows 10, the
+  BOOTSEL button by hand, a board that ignores the touch, a PC with AutoPlay on, a hub without
+  a dock, a write with pyserial 3.4, macOS.
+round 2 (from-linux/002-v2-retest.md; from-windows/002-report.md; results/v2-*.txt), payload v2,
+scripts/update_firmware.v2.py, sha256 3d627b41...bd8c, pyserial 3.5 unless said:
+  08:36 A the four hashes equal. B --list now ends "Python 3.12.15, pyserial 3.5"; --verify as
+        before.
+  08:37 C both boards, timed: 0.53 s, 2.38 s, 1.06 and 1.09 s per board as in round 1; 10.10 s in
+        all. What the touch returns on Windows, for both boards: "Cannot configure port,
+        something went wrong. Original message: PermissionError(13, 'A device attached to the
+        system is not functioning.', None, 31)", 0.01 s after the call. The board leaves USB
+        while pyserial is still configuring the port; the drive is there 0.5 s later. So on
+        Windows the touch always "fails" when it works.
+  08:37 D the right board's port held open at 115200 by scripts/hold_port.py for 120 s, nothing
+        sent: the update of that board says, after the 12 s wait, "The board did not restart,
+        and its port could not be opened: could not open port 'COM11': PermissionError(13,
+        'Access is denied.', None, 5)", tries once more, waits 60 s, "No bootloader drive
+        appeared", NOT updated, exit code 1, 72.5 s. --list shows both boards running; --verify
+        after the release, both v1.0.2.
+  08:39 F the left board with pyserial 3.4: updated and read back, exit code 0, 108.7 s. 41 s of
+        silence before the first line (two port listings of 20.5 s), touch, drive and copy as
+        fast as with 3.5, then 41.9 s until "back as" against RETURN_TIMEOUT_S = 30: the first
+        look began before the board was back and ended at about 21 s, the second began before
+        the deadline and found it. It passed because wait_for checks the clock before a look,
+        not after. With a listing longer than 30 s it would report "did not come back" about a
+        board that is updated (the laptop agent's reading of the code, and mine; not measured).
+  08:42 E, second part, the laptop agent in PowerShell from U:\: `C:`, `cd`, --list work.
+  09:02 E Peter in a new Command Prompt, opened on U:\, the README's block with the laptop's
+        paths: `C:`, `cd`, --list, the update, y and y, both boards updated, read-back correct,
+        Done., `echo %ERRORLEVEL%` 0.
+  09:02 G end state: both boards fw v1.0.2, travel -30.0 .. 0.0, no bootloader drive, Status OK.
+  writes in round 2: right board 2 (C, E), left board 3 (C, F, E). Today in all six each, every
+  one with the release image and every one read back as v1.0.2.
+result of round 2: PASS.
+after round 2 (from-linux/003-closing.md): the script is unchanged, so the file in the
+  joystick-rig branch is the one that ran in steps B to G. Four README sentences were corrected
+  to what was measured: `Access is denied` as the sign of a held port; the pyserial 3.4 item
+  (the symptom is silence; 20 s a listing; the "did not come back" case); "Windows' device list"
+  for "Device Manager", which nobody looked at; the counts under "Where this was tested".
+left open: the margin in F is not fixed in the script (it would put an untested file into the
+  pull request for a configuration not expected at the rig; .agents/PLANS.md). The script's last
+  change has run on Windows only, not yet on Linux with a board. Not tested at all: conda's
+  `pycontrol` environment, Windows 10, macOS, the BOOTSEL button by hand, a board that ignores
+  the touch, a PC with AutoPlay on, a hub without a dock.

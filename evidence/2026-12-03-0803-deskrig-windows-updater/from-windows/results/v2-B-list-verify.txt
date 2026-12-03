@@ -1,0 +1,19 @@
+PS C:\Users\polidorop\jfw-test\v2\mouse-joystick> & $PY update_firmware.py --list
+[started 2026-12-03 08:36:58.908 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" update_firmware.py --list > file 2>&1]
+Joystick boards running firmware: 2
+  E4654C159F234234  COM11
+  E4654C159F504534  COM10
+Boards in their bootloader (RPI-RP2 drives): 0
+pyControl pyboard: COM9
+Python 3.12.15, pyserial 3.5
+[exit code: 0; wall time: 0.23 s]
+
+PS C:\Users\polidorop\jfw-test\v2\mouse-joystick> & $PY update_firmware.py --verify
+[started 2026-12-03 08:36:59.149 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" update_firmware.py --verify > file 2>&1]
+Image mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2, firmware v1.0.2, checksum ok
+
+Reading back through the pyboard on COM9
+  left  (port 1): serial E4654C159F504534  fw v1.0.2  travel -30.0 .. 0.0 deg
+  right (port 4): serial E4654C159F234234  fw v1.0.2  travel -30.0 .. 0.0 deg
+[exit code: 0; wall time: 2.47 s]
+

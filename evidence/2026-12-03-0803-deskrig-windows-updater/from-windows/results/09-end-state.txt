@@ -1,0 +1,57 @@
+PS C:\Users\polidorop\jfw-test\v1\mouse-joystick> & $PY update_firmware.py --list
+[started 2026-12-03 08:24:17.049 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" update_firmware.py --list > file 2>&1]
+Joystick boards running firmware: 2
+  E4654C159F234234  COM11
+  E4654C159F504534  COM10
+Boards in their bootloader (RPI-RP2 drives): 0
+pyControl pyboard: COM9
+[exit code: 0; wall time: 0.21 s]
+
+PS C:\Users\polidorop\jfw-test\v1\mouse-joystick> & $PY update_firmware.py --verify
+[started 2026-12-03 08:24:17.284 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" update_firmware.py --verify > file 2>&1]
+Image mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2, firmware v1.0.2, checksum ok
+
+Reading back through the pyboard on COM9
+  left  (port 1): serial E4654C159F504534  fw v1.0.2  travel -30.0 .. 0.0 deg
+  right (port 4): serial E4654C159F234234  fw v1.0.2  travel -30.0 .. 0.0 deg
+[exit code: 0; wall time: 2.28 s]
+
+PS C:\Users\polidorop\jfw-test\v1\mouse-joystick> Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match 'VID_2E8A|VID_F055' } | Format-Table -AutoSize Status, Class, FriendlyName, InstanceId   (not in the plan)
+
+Status Class FriendlyName              InstanceId                            
+------ ----- ------------              ----------                            
+OK     Ports USB Serial Device (COM10) USB\VID_2E8A&PID_F00A\E4654C159F504534
+OK     Ports USB Serial Device (COM11) USB\VID_2E8A&PID_F00A\E4654C159F234234
+OK     Ports USB Serial Device (COM9)  USB\VID_F055&PID_9802\3968348E3233    
+
+
+
+[Second pass, last of all: after the first pass above the Windows agent made more reads (x5-proposed-copy-reads.txt), so step 9 is repeated here as the last thing before the report is posted.]
+PS C:\Users\polidorop\jfw-test\v1\mouse-joystick> & $PY update_firmware.py --list
+[started 2026-12-03 08:30:16.298 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" update_firmware.py --list > file 2>&1]
+Joystick boards running firmware: 2
+  E4654C159F234234  COM11
+  E4654C159F504534  COM10
+Boards in their bootloader (RPI-RP2 drives): 0
+pyControl pyboard: COM9
+[exit code: 0; wall time: 0.21 s]
+
+PS C:\Users\polidorop\jfw-test\v1\mouse-joystick> & $PY update_firmware.py --verify
+[started 2026-12-03 08:30:16.537 -05:00; run as: cmd /c "C:\Users\polidorop\jfw-test\venv\Scripts\python.exe" update_firmware.py --verify > file 2>&1]
+Image mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2, firmware v1.0.2, checksum ok
+
+Reading back through the pyboard on COM9
+  left  (port 1): serial E4654C159F504534  fw v1.0.2  travel -30.0 .. 0.0 deg
+  right (port 4): serial E4654C159F234234  fw v1.0.2  travel -30.0 .. 0.0 deg
+[exit code: 0; wall time: 2.47 s]
+
+PS C:\Users\polidorop\jfw-test\v1\mouse-joystick> Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match 'VID_2E8A|VID_F055' } | Format-Table -AutoSize Status, Class, FriendlyName, InstanceId   (not in the plan)
+
+Status Class FriendlyName              InstanceId                            
+------ ----- ------------              ----------                            
+OK     Ports USB Serial Device (COM10) USB\VID_2E8A&PID_F00A\E4654C159F504534
+OK     Ports USB Serial Device (COM11) USB\VID_2E8A&PID_F00A\E4654C159F234234
+OK     Ports USB Serial Device (COM9)  USB\VID_F055&PID_9802\3968348E3233    
+
+
+

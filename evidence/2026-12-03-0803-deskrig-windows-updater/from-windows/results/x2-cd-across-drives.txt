@@ -1,0 +1,45 @@
+[Not in the plan. What cd does when the prompt is on another drive, in cmd.exe and in Windows PowerShell 5.1. No Python, no device. cd-test.cmd is a batch file with echo on; every line it runs is shown with the prompt in front.]
+PS C:\Users\polidorop\jfw-test> cmd /c cd-test.cmd
+[started 2026-12-03 08:20:18.307 -05:00; run as: cmd /c "cmd" /c "C:\Users\polidorop\jfw-test\cd-test.cmd" > file 2>&1]
+
+C:\Users\polidorop\jfw-test>U:
+
+U:\>cd
+U:\
+
+U:\>cd C:\Users\polidorop\jfw-test\v1\mouse-joystick 
+
+U:\>cd
+U:\
+
+U:\>cd /d C:\Users\polidorop\jfw-test\v1\mouse-joystick 
+
+C:\Users\polidorop\jfw-test\v1\mouse-joystick>cd
+C:\Users\polidorop\jfw-test\v1\mouse-joystick
+
+C:\Users\polidorop\jfw-test\v1\mouse-joystick>U:
+
+U:\>cd
+U:\
+
+U:\>C:
+
+C:\Users\polidorop\jfw-test\v1\mouse-joystick>cd \Users 
+
+C:\Users>cd
+C:\Users
+
+C:\Users>cd C:\Users\polidorop\jfw-test\v1\mouse-joystick 
+
+C:\Users\polidorop\jfw-test\v1\mouse-joystick>cd
+C:\Users\polidorop\jfw-test\v1\mouse-joystick
+[exit code: 0; wall time: 0.09 s]
+
+[Windows PowerShell 5.1.26100.7920, the same lines typed in order:]
+PS U:\> cd /d C:\Users\polidorop\jfw-test\v1\mouse-joystick
+ERROR: A positional parameter cannot be found that accepts argument 'C:\Users\polidorop\jfw-test\v1\mouse-joystick'.
+PS U:\> cd C:\Users\polidorop\jfw-test\v1\mouse-joystick
+PS C:\Users\polidorop\jfw-test\v1\mouse-joystick>
+PS U:\> C:
+PS C:\Users\polidorop\jfw-test\v1\mouse-joystick> cd C:\Users\polidorop\jfw-test\v1\mouse-joystick
+PS C:\Users\polidorop\jfw-test\v1\mouse-joystick>

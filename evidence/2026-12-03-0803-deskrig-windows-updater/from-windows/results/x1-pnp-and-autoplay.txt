@@ -1,0 +1,82 @@
+[Not in the plan. Reads of Windows' device records and two registry values, made by the Windows agent after step 8. Nothing is opened or written.]
+PS C:\Users\polidorop\Repositories\github\vault-cad-tools> Get-PnpDevice | Where-Object { $_.InstanceId -match 'VID_2E8A|VID_F055' } | Format-Table -AutoSize Status, Present, Class, FriendlyName, InstanceId   (without -PresentOnly: every device node Windows has made for these)
+
+Status  Present Class FriendlyName              InstanceId                                   
+------  ------- ----- ------------              ----------                                   
+Unknown   False USB   USB Composite Device      USB\VID_2E8A&PID_0003\E0C9125B0D9B           
+OK         True Ports USB Serial Device (COM10) USB\VID_2E8A&PID_F00A\E4654C159F504534       
+Unknown   False USB   USB Mass Storage Device   USB\VID_2E8A&PID_0003&MI_00\A&22CF742D&0&0000
+OK         True Ports USB Serial Device (COM11) USB\VID_2E8A&PID_F00A\E4654C159F234234       
+Unknown   False       RP2 Boot                  USB\VID_2E8A&PID_0003&MI_01\A&22CF742D&0&0001
+OK         True Ports USB Serial Device (COM9)  USB\VID_F055&PID_9802\3968348E3233           
+
+
+
+PS C:\Users\polidorop\Repositories\github\vault-cad-tools> Get-PnpDeviceProperty (FirstInstallDate, InstallDate, LastArrivalDate, LastRemovalDate, ProblemCode, Service, DriverInfPath) for each of them
+USB\VID_2E8A&PID_0003\E0C9125B0D9B
+    DEVPKEY_Device_FirstInstallDate    12/3/2026 8:07:04 AM
+    DEVPKEY_Device_InstallDate         12/3/2026 8:07:04 AM
+    DEVPKEY_Device_LastArrivalDate     12/3/2026 8:13:13 AM
+    DEVPKEY_Device_LastRemovalDate     12/3/2026 8:13:16 AM
+    DEVPKEY_Device_ProblemCode         
+    DEVPKEY_Device_Service             usbccgp
+    DEVPKEY_Device_DriverInfPath       usb.inf
+USB\VID_2E8A&PID_F00A\E4654C159F504534
+    DEVPKEY_Device_FirstInstallDate    12/3/2026 7:53:03 AM
+    DEVPKEY_Device_InstallDate         12/3/2026 7:53:03 AM
+    DEVPKEY_Device_LastArrivalDate     12/3/2026 8:13:16 AM
+    DEVPKEY_Device_LastRemovalDate     
+    DEVPKEY_Device_ProblemCode         0
+    DEVPKEY_Device_Service             usbser
+    DEVPKEY_Device_DriverInfPath       usbser.inf
+USB\VID_2E8A&PID_0003&MI_00\A&22CF742D&0&0000
+    DEVPKEY_Device_FirstInstallDate    12/3/2026 8:07:04 AM
+    DEVPKEY_Device_InstallDate         12/3/2026 8:07:04 AM
+    DEVPKEY_Device_LastArrivalDate     12/3/2026 8:13:13 AM
+    DEVPKEY_Device_LastRemovalDate     12/3/2026 8:13:16 AM
+    DEVPKEY_Device_ProblemCode         
+    DEVPKEY_Device_Service             USBSTOR
+    DEVPKEY_Device_DriverInfPath       usbstor.inf
+USB\VID_2E8A&PID_F00A\E4654C159F234234
+    DEVPKEY_Device_FirstInstallDate    12/3/2026 7:53:04 AM
+    DEVPKEY_Device_InstallDate         12/3/2026 7:53:04 AM
+    DEVPKEY_Device_LastArrivalDate     12/3/2026 8:13:12 AM
+    DEVPKEY_Device_LastRemovalDate     
+    DEVPKEY_Device_ProblemCode         0
+    DEVPKEY_Device_Service             usbser
+    DEVPKEY_Device_DriverInfPath       usbser.inf
+USB\VID_2E8A&PID_0003&MI_01\A&22CF742D&0&0001
+    DEVPKEY_Device_FirstInstallDate    12/3/2026 8:07:04 AM
+    DEVPKEY_Device_InstallDate         12/3/2026 8:07:04 AM
+    DEVPKEY_Device_LastArrivalDate     12/3/2026 8:13:13 AM
+    DEVPKEY_Device_LastRemovalDate     12/3/2026 8:13:16 AM
+    DEVPKEY_Device_ProblemCode         
+    DEVPKEY_Device_Service             
+    DEVPKEY_Device_DriverInfPath       
+USB\VID_F055&PID_9802\3968348E3233
+    DEVPKEY_Device_FirstInstallDate    12/3/2026 7:53:03 AM
+    DEVPKEY_Device_InstallDate         12/3/2026 7:53:03 AM
+    DEVPKEY_Device_LastArrivalDate     12/3/2026 7:53:03 AM
+    DEVPKEY_Device_LastRemovalDate     
+    DEVPKEY_Device_ProblemCode         0
+    DEVPKEY_Device_Service             usbser
+    DEVPKEY_Device_DriverInfPath       usbser.inf
+
+PS C:\Users\polidorop\Repositories\github\vault-cad-tools> DEVPKEY_Device_Parent, followed upward from the left board (how the hub hangs on the laptop)
+USB\VID_2E8A&PID_F00A\E4654C159F504534  [Ports]  USB Serial Device (COM10)
+USB\VID_14B0&PID_0423\8&34bbb37c&0&1  [USB]  Generic USB Hub
+USB\VID_14B0&PID_0415\7&1218d37b&0&1  [USB]  Generic USB Hub
+USB\VID_2109&PID_2817\6&33fb10b7&0&2  [USB]  Generic USB Hub
+USB\VID_2109&PID_2817\5&33f1d106&0&2  [USB]  Generic USB Hub
+USB\ROOT_HUB30\4&36a9c5e9&0&0  [USB]  USB Root Hub (USB 3.0)
+PCI\VEN_8086&DEV_51ED&SUBSYS_0B1A1028&REV_01\3&11583659&0&A0  [USB]  Intel(R) USB 3.10 eXtensible Host Controller - 1.20 (Microsoft)
+ACPI\PNP0A08\0  [System]  PCI Express Root Complex
+ACPI_HAL\PNP0C08\0  [System]  Microsoft ACPI-Compliant System
+ROOT\ACPI_HAL\0000  [Computer]  ACPI x64-based PC
+HTREE\ROOT\0  []  
+
+PS C:\Users\polidorop\Repositories\github\vault-cad-tools> AutoPlay: HKCU ...\Explorer\AutoplayHandlers DisableAutoplay; NoDriveTypeAutoRun under ...\Policies\Explorer in HKCU and HKLM
+HKCU AutoplayHandlers DisableAutoplay = 0
+HKCU Policies\Explorer NoDriveTypeAutoRun = 145
+HKLM Policies\Explorer NoDriveTypeAutoRun = 255
+

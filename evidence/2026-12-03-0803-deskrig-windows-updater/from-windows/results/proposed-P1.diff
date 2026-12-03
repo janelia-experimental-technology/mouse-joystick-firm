@@ -1,0 +1,41 @@
+diff --git a/firmware/mouse-joystick/README.md b/firmware/mouse-joystick/README.md
+index 135d134..aa11dbb 100644
+--- a/firmware/mouse-joystick/README.md
++++ b/firmware/mouse-joystick/README.md
+@@ -30,13 +30,20 @@ again. The 36 V supply can stay on. Nothing on the levers.
+ 
+ ```bat
+ conda activate pycontrol
+-cd F:\repos\joystick-rig\firmware\mouse-joystick
++cd /d F:\repos\joystick-rig\firmware\mouse-joystick
+ python update_firmware.py --list
+ python update_firmware.py
+ ```
+ 
+-On the Mac the same four lines, with the path to this folder; if `pyserial`
+-is missing there, `python3 -m pip install pyserial`.
++The `/d` is for the Command Prompt, where `cd` alone does not change drive:
++without it a prompt that opened on another drive stays there, and Python
++answers `can't open file '...update_firmware.py'`. In PowerShell leave the
++`/d` out. If `python` answers `Python was not found; run without arguments to
++install from the Microsoft Store`, the `pycontrol` environment is not active
++in that window.
++
++On the Mac the same four lines (no `/d`), with the path to this folder; if
++`pyserial` is missing there, `python3 -m pip install pyserial`.
+ 
+ `--list` changes nothing. It should show two joystick boards with the serials
+ `E4654C159F404534` (left) and `E4654C159F274534` (right), no bootloader
+diff --git a/firmware/mouse-joystick/update_firmware.py b/firmware/mouse-joystick/update_firmware.py
+index bd2b495..619a6cb 100644
+--- a/firmware/mouse-joystick/update_firmware.py
++++ b/firmware/mouse-joystick/update_firmware.py
+@@ -7,7 +7,7 @@ rig PC, over the boards' own USB cables. Windows, macOS and Linux; needs only
+ Python 3 and pyserial (the `pycontrol` conda environment has both).
+ 
+     conda activate pycontrol
+-    cd F:\\repos\\joystick-rig\\firmware\\mouse-joystick
++    cd /d F:\\repos\\joystick-rig\\firmware\\mouse-joystick
+     python update_firmware.py --list      (what is connected; changes nothing)
+     python update_firmware.py             (update every board, one at a time)
+ 
