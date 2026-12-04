@@ -385,31 +385,43 @@ constexpr int32_t kHomeBackoffMicrosteps = kJogMicrosteps; // 1280
 // the animal: a pull is the decreasing-angle direction on every station
 // (BoardCalibration.hpp).
 //
-// -30 deg replaces -10.125 (2026-12-02). The old figure was
-// kMeasuredTravelMicrosteps less a clearance step at each end, 1440
-// microsteps, and it refused two thirds of what every station can reach; the
-// researcher met it at Rig 1 on 2026-11-25 presenting at -15. -30 is inside
-// every excursion recorded on the delivered stations:
+// -35 deg since 2026-12-04 (v1.0.3); -30 from 2026-12-02 (v1.0.2); -10.125
+// before that. The first figure was kMeasuredTravelMicrosteps less a clearance
+// step at each end, 1440 microsteps, and it refused two thirds of what every
+// station can reach; the researcher met it at Rig 1 on 2026-11-25 presenting
+// at -15, and asked for more than -30 on 2026-12-04. What is recorded of the
+// delivered stations' far ends:
 //
-//   Rig 1 left  (E4654C159F404534)  slid to -33.1 on 2026-10-16
-//                                   (evidence/2026-10-16-1359-rig1-torque-cal),
-//                                   stop at about -41 on 2026-10-17
-//   Rig 1 right (E4654C159F274534)  slid to -33.7 on 2026-10-16, stop at
-//                                   about -46 to -50 on 2026-10-17 and -48.2
-//                                   on the bench on 2026-10-07
+//   Rig 1 left  (E4654C159F404534)  stop at about -41 on 2026-10-17; slid by
+//                                   hand to -33.1 on 2026-10-16
+//                                   (evidence/2026-10-16-1359-rig1-torque-cal)
+//   Rig 1 right (E4654C159F274534)  stop at about -46 to -50 on 2026-10-17 and
+//                                   -48.2 on the bench on 2026-10-07; slid by
+//                                   hand to -33.7 on 2026-10-16
 //   (the 2026-10-17 figures are the researcher's, joystick-rig
 //   notes/261016_joystick_alternate_setup.md section 12)
 //
-// and the encoder followed the ramp generator to within 0.15 deg over 44 deg
-// on the 2026-09-03 survey, so nothing about a move depends on its length.
+// So -35 is 6 deg inside the shallower of the two stops as last recorded:
+// room for the task's default 3.8 deg pull threshold and 2.2 deg more, and
+// that is all, and nothing has read those stops since 2026-10-17. The
+// encoder followed the ramp generator to within 0.15 deg over 44 deg on the
+// 2026-09-03 survey, so nothing about a move depends on its length.
 //
-// The far end has no switch. A station whose stop sits inside this limit
-// answers a move past it with `FAULT not_following` about 3 deg of commanded
-// travel later (two follow windows) and drops the rail: safe, and a fault. So the limit is the same on every board and the stops are a rig
-// setting to keep outside it, with room for the task's pull threshold between
-// the presented angle and the stop. Move one and this number is what to check.
+// The far end has no switch, so the limit cannot follow a stop that moves. A
+// station whose stop sits inside this limit answers a move past it in one of
+// two ways (the desk rig's left lever driven into its stop on 2026-12-04,
+// evidence/2026-12-04-0924-deskrig-travel-35-stall): `FAULT over_travel
+// not_following` and the rail off, 60 to 120 ms after the lever stops, with
+// the ramp generator 2.5 to 4.4 deg past it (FollowCheck.hpp); or, when the
+// target is within about a degree of the stop, `TARGET` with the encoder's
+// angle short of the command, the motor leaning on the stop until the drive
+// is released. Neither damages anything and neither presents the lever where
+// the task asked. So the limit is the same on every board and the stops are a
+// rig setting to keep outside it, with the task's pull threshold and a margin
+// between the deepest present and the stop. Move one and this number is what
+// to check.
 constexpr float kTravelHiDeg = 0.0f;
-constexpr float kTravelLoDeg = -30.0f;
+constexpr float kTravelLoDeg = -35.0f;
 
 // The creep off the switch moves in steps and stops as soon as the release edge
 // latches, so the bound only has to exceed the worst case: the approach's

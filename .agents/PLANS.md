@@ -1,5 +1,76 @@
 # Plans
 
+## 2026-12-04: commandable travel -30 -> -35 deg, and the stall detector's ratio signed
+
+The researcher (Rig 1 on `v1.0.2` since 2026-12-03, presenting at -25) asked
+for more than -30. Rig 1's stops as last recorded (2026-10-17): about -41
+left, -46 to -50 right. Peter chose -35: 6 deg inside the left stop, which is
+the 3.8 deg pull threshold and 2.2 deg. He also asked what happens when a
+stop sits inside the limit, and whether the code can be hardened for it.
+
+- [x] `conversions::kTravelLoDeg = -35.0f` (`src/Conversions.hpp`, comment
+  rewritten), `test_commandable_travel`, `mouse_joystick_check`'s `ang_lo`.
+- [x] Measured on the desk rig with a temporary -75 build: a lever driven into
+  its far stop faulted `not_following` only after 10.2 to 10.7 deg of
+  commanded travel past it in four stalls of six. The rotor falls back a pole
+  when the field is two full steps ahead, and the follow check compared the
+  ratio's absolute value, so the fall-back passed and reset the count.
+- [x] `src/FollowCheck.hpp` (new, Arduino-free): the rule moved out of
+  `TmcMotion`, the ratio signed, so travel against the command is a failed
+  window. `test/native/test_follow` (9 tests; one replays the recording).
+  After, ten stalls: fault 60 to 121 ms after the lever stops, 2.5 to 4.4 deg
+  past it.
+- [x] Release candidate (bench build `v1.0.2-2-gfe4b63d-dirty`, sha256
+  8db87c6e...) on both desk boards: presents at -35, 40 trials of the rig's
+  `joystick_trial` at -35 (left) and -25 (right), 101 moves a board within a
+  count, -35.5 refused, home from -35. No board fault.
+  `evidence/2026-12-04-0924-deskrig-travel-35-stall/`, bring-up log section
+  "Desk rig — travel to −35°, a lever driven into its stop".
+- [x] `joystick-rig` branch `feat/joystick-firmware-v1.0.3` (from
+  `source/main` ff57201, uncommitted): `firmware/mouse-joystick/README.md`,
+  `notes/261204_joystick_travel_35_and_stops.md`, pointer edits. The image
+  and `firmware.json` there are still `v1.0.2`'s: they come from the tag.
+- [ ] Peter: commit, tag `v1.0.3`, push; build the tag, `tools/export_uf2.py`
+  into the `joystick-rig` branch, reflash the desk boards from it; commit
+  that branch, push to his fork, open the pull request.
+- [ ] At Rig 1, by the researcher: read both stops before presenting past
+  -30 (the note says how), update, `travel_check`, dry run.
+
+Left as it is, on purpose:
+
+- A target within about a degree of a stop ends as `TARGET` with the
+  encoder's angle short of the command (0.2 and 0.7 deg short at 0.2 and 0.7
+  deg beyond the stop today), the motor leaning on the stop until the drive
+  is released. `uart-protocol.md` V1.13 specifies that, and a fault there
+  would also fault a present a paw holds half a degree short. With the
+  absolute-value rule a target 1.1 deg beyond left the ramp generator 2.84
+  deg past the lever and the NEXT move faulted while coming back; 1.2 deg
+  beyond now faults during the present. A release between two moves, which
+  the rig's tasks always have, resyncs the frames.
+- No lead limit (fault when the field is more than N deg ahead of the rotor).
+  It would catch a stall before the first fall-back every time, but the
+  reference for "ahead" is only known to within the friction angle after
+  every resync, and a lever the animal holds displaced while parked looks
+  the same as a stall to a per-move version. Worked through on 2026-12-04
+  and not built.
+- The firmware does not remember a stop it has met. With an unmodified
+  `joystick_alternate` a stop inside the present angle would fault every
+  trial (read from the task, not run): `fault_run___` is zeroed in `iti`,
+  which recovery passes through, so `max_faults` never ends the session.
+  That is the task's to decide (the researcher's file); the note for the
+  pull request says so.
+
+Open:
+
+- The right desk lever's stop is not located and its stall not measured (its
+  board would not take the survey build, next item).
+- `joystick_trial` at the desk ends on `no reply in watching` when the
+  released lever relaxes more than the 0.5 deg deadband (0.18 to 0.45 deg
+  seen; left at -5 and right at -35 crossed it). The released `v1.0.2` does
+  the same. Rig 1 saw 0.5 to 0.7 deg of this on 2026-10-17. `CFG
+  deadband_deg` or the task waiting on its own timer are the two ways out;
+  not touched.
+
 ## 2026-12-02: commandable travel -10.125 -> -30 deg, and a rig-PC updater
 
 The researcher could not present a lever past about -10 deg at Rig 1
@@ -166,6 +237,19 @@ every time with the same build. The board-side item is in
       the watchdog (`Bsp.cpp`), and whether TinyUSB's task gets starved.
 - [ ] Either way, keep the `B` protocol verb and the button procedure in the
       README as the documented routes into BOOTSEL.
+- [ ] 2026-12-04, the desk computer, both boards on a bench build of
+      `v1.0.2-2`: unit D took the touch at 09:25 and refused it at 09:46 and
+      after; unit C took it at 09:25 and 09:28 and refused it at 09:56. So it
+      is not two units: three of the four have now refused. Symptom on both:
+      an open succeeds, lowering DTR returns a broken pipe (unit C at 115200
+      baud as well as 1200), the board stays enumerated and answers the
+      link. That is the CDC interface stalling a class request, not the
+      application ignoring one that arrived. **A re-plug of the USB hub at
+      10:03 restored it**: both took the next touch, unit C four in twenty
+      minutes with rail cycles and faults between. Windows on 2026-12-03 saw
+      no refusal in twelve touches, with no motor rail raised that day, and
+      Rig 1's PC none on its first update. Not yet separated: time since
+      enumeration, rail activity, this host's hub chain.
 - [ ] 2026-10-14, Peter's laptop: board 9 (unit D) **took the touch** from the
       delivery build `316f802-dirty` and flashed in 4.3 s; board 8 in 7.6 s;
       board 8 took a second touch (a pyserial 1200 baud open, DTR low) a

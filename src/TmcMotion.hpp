@@ -60,7 +60,11 @@
 // `XACTUAL` advancing while `X_ENC` does not is the board's only detector for
 // that, and it is the same divergence the protocol layer must NOT resync away.
 // Thresholds are taken from `Conversions.hpp` rather than chosen here, so this
-// and `MotionSetup::moveTo()` agree.
+// and `MotionSetup::moveTo()` agree. The rule itself lives in
+// `FollowCheck.hpp` since 2026-12-04, where host tests hold it, and differs
+// from the bench console's in one respect: its ratio is signed. A lever
+// driven into its far stop on the desk rig that day dropped back a pole and
+// the drop-back counted as following (`FollowCheck.hpp` has the measurement).
 //
 // RAN ON HARDWARE 2026-09-03, over the protocol (`hv on`, `home`, `arm`,
 // `moveto`, `disarm`, `clrfault` on the RJ-45 with the motor moving): homing
@@ -79,6 +83,7 @@
 #include <stdint.h>
 
 #include "Conversions.hpp"
+#include "FollowCheck.hpp"
 #include "MotionBackend.hpp"
 #include "MotionSetup.hpp"
 #include "ProtocolBoard.hpp"
@@ -111,8 +116,8 @@ public:
   struct Config {
     // Bounds. Motion that exceeds one of these is a fault and not a nak,
     // because by then it has started.
-    // 5 s. The widest move, kTravelLoDeg to the park at 36 deg/s and
-    // 180 deg/s^2, is 1.03 s (0.33 s when travel ended at -10.125).
+    // 5 s. The widest move, kTravelLoDeg (-35) to the park at 36 deg/s and
+    // 180 deg/s^2, is 1.17 s (0.33 s when travel ended at -10.125).
     uint32_t move_timeout_us = 5000000u;
     uint32_t home_timeout_us = 8000000u;   // 8 s; a measured home is ~2.5 s
     int32_t home_travel_bound_microsteps = conversions::kHomeTravelBoundMicrosteps;
@@ -562,51 +567,11 @@ private:
     stepper_.controller.writeRampMode(tmc51x0::PositionMode);
   }
 
-  // The follow check, matching `MotionSetup::moveTo()` exactly: evaluate only
-  // once the ramp generator has commanded `kFollowWindowMicrosteps` of travel,
-  // so acceleration from standstill and the encoder's 12.8 microstep quantum
-  // cannot trip it, then compare measured against commanded.
+  // The follow check (`FollowCheck.hpp`): commanded against measured travel in
+  // 200 microstep windows, a fault on the second consecutive window in which
+  // the encoder covered less than a quarter of it or went the other way.
   bool following(const MotionSnapshot &s) {
-    const int32_t commanded = s.position - window_position_;
-    const int32_t magnitude = (commanded < 0) ? -commanded : commanded;
-    // Grace after a driver enable (2026-10-02, board 4): the rotor's snap to
-    // the electrical angle at energisation is not a stall. The first degree
-    // of commanded travel after the enable is not judged, and the window is
-    // re-seeded where it ends so the snap never enters a measurement. Armed
-    // per enable, not per move: a walk in small steps toward a stop must stay
-    // checked after the first degree (hardware, 2026-09-03).
-    if (follow_grace_) {
-      if (magnitude < conversions::kFollowGraceMicrosteps) {
-        return true;
-      }
-      follow_grace_ = false;
-      window_position_ = s.position;
-      window_encoder_ = s.encoder;
-      follow_failures_ = 0;
-      return true;
-    }
-    if (magnitude < conversions::kFollowWindowMicrosteps) {
-      return true;  // not enough commanded travel to judge yet
-    }
-    const int32_t measured = s.encoder - window_encoder_;
-    float ratio =
-        static_cast<float>(measured) / static_cast<float>(commanded);
-    // Absolute value: an encoder wired for the opposite sense reads about -1.0,
-    // which is an ENC_CONST sign to flip and not a stall.
-    if (ratio < 0.0f) {
-      ratio = -ratio;
-    }
-    follow_ratio_ = ratio;
-    window_position_ = s.position;
-    window_encoder_ = s.encoder;
-    if (ratio >= conversions::kFollowFractionMin) {
-      follow_failures_ = 0;
-      return true;
-    }
-    // One window below the fraction is a warning; the fault needs the next
-    // one too (2026-10-02). A real stop fails both.
-    ++follow_failures_;
-    return follow_failures_ < conversions::kFollowFailuresToFault;
+    return follow_.following(s.position, s.encoder);
   }
 
   // After the coils come on the rotor may snap to the driver's electrical
@@ -639,32 +604,16 @@ private:
     enable_settle_us_ = waited_us;
     ++enable_count_;
     resyncFromEncoder();
-    follow_grace_ = true;
-    follow_failures_ = 0;
+    follow_.armGrace();
   }
 
-  // Seed the follow-check window.
-  //
-  // Called ONLY where `XACTUAL` is written out from under the check -- the
-  // homing datum, a compliance resync, and bus bring-up -- and deliberately NOT
-  // per move.
-  //
-  // Found on hardware 2026-09-03: re-seeding at every `startMoveTo()` meant the
-  // window restarted before it could ever reach its 200 microstep evaluation
-  // threshold, so ANY move smaller than 1.4 deg was never follow-checked at all.
-  // A walk toward the mechanical stop in 0.25 deg steps (36 microsteps each)
-  // pushed the motor against it repeatedly with no detection, while the same
-  // walk in 2 deg steps faulted correctly. Small commanded moves are exactly
-  // what a trial does, so this was a stall detector that switched itself off
-  // for the normal case.
-  //
-  // Letting the window persist across moves is what makes accumulated commanded
-  // travel the thing being checked. Between moves the encoder catches up, the
-  // ratio comes out near 1, and the window resets itself; against a stop the
-  // commanded side keeps growing while the measured side does not.
+  // Seed the follow-check window. Called ONLY where `XACTUAL` is written out
+  // from under the check -- the homing datum, a compliance resync, and bus
+  // bring-up -- and deliberately NOT per move (`FollowCheck::seed()` says
+  // why: hardware, 2026-09-03).
   void seedFollowWindow() {
-    window_position_ = stepper_.controller.readActualPosition();
-    window_encoder_ = stepper_.encoder.readActualPosition();
+    follow_.seed(stepper_.controller.readActualPosition(),
+                 stepper_.encoder.readActualPosition());
   }
 
   void beginApproach() {
@@ -947,11 +896,7 @@ private:
   uint8_t settle_corrections_last_ = 0;
   uint32_t settle_us_last_ = 0;
   uint32_t settle_count_ = 0;
-  int32_t window_position_ = 0;
-  int32_t window_encoder_ = 0;
-  float follow_ratio_ = 0.0f;
-  bool follow_grace_ = false;     // first degree after an enable not judged
-  uint8_t follow_failures_ = 0;   // consecutive windows below the fraction
+  FollowCheck follow_;
   uint32_t enable_settle_us_ = 0; // the last enable's settle wait
   int32_t enable_snap_microsteps_ = 0; // X_ENC change during that wait
   uint32_t enable_count_ = 0;

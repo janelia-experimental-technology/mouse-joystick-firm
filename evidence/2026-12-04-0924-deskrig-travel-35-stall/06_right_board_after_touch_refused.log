@@ -1,0 +1,9 @@
+09:50:51
+
+Reading back through the pyboard on /dev/ttyACM2
+  left  (port 1): serial E4654C159F504534  fw v1.0.2-2-gfe4b63d-dirty  travel -75.0 .. 0.0 deg
+  right (port 4): serial E4654C159F234234  fw v1.0.2-2-gfe4b63d-dirty  travel -35.0 .. 0.0 deg
+b'ack;1;state=HOMED;angle=-0.091;xactual=0.949;torque=0.0;brake=0.0;homed=1;limit=0;faults=0;hv=0;t=1538517867\n'
+b'ack;2;mask=0\n'
+b'ack;3;hw=rev2;serial=E4654C159F234234;fw=v1.0.2-2-gfe4b63d-dirty;proto=2;axes=1;caps=motion+home+instr+hv+watch+fetch+stream+cfg+angout+brake+torque;rxbuf=200;boot=reboot;crumb=0\n'
+>

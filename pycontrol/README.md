@@ -332,6 +332,7 @@ checkout.
 | `../test/native/test_protocol/test_protocol.cpp` | The firmware half of the corpus check, plus codec unit tests. |
 | `../src/MotionBackend.hpp` | The seam. `SimulatedMotion` is the host model the corpus runs against; the protocol layer owns no motion of its own. |
 | `../src/TmcMotion.hpp` | Firmware only: non-blocking motion over the real TMC5130A. Not reachable from the native test, which is why the corpus stays host-runnable. |
+| `../src/FollowCheck.hpp` | The stall detector `TmcMotion` runs on every move: commanded against measured travel in windows. Arduino-free; `../test/native/test_follow` holds it, with a stall recorded on the desk rig. |
 | `../src/PycUart.hpp` | Firmware only: UART0 on the RJ-45, and a 64-bit clock accumulated from `micros()`. |
 | `../examples/PyControlLink` | The two ends wired together. Builds; never run. |
 

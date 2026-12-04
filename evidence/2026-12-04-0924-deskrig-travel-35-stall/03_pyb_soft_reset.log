@@ -1,0 +1,5 @@
+after soft reset: ['MicroPython v1.26.1 on 2025-09-11; PYBv1.1 with STM32F405RG', 'Type "help()" for more information.', '>>>']
+mem_free 102048 mem_alloc 1504
+flash ['README.txt', 'System Volume Information', 'boot.py', 'devices', 'hardware_definition.py', 'main.py', 'pyControl', 'pybcdc.inf', 'task_file.py']
+modules []
+>

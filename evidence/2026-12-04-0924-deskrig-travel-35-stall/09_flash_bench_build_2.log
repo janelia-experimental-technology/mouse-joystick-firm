@@ -1,0 +1,34 @@
+10:06:08
+Image /tmp/claude-1001/-home-peter-Repositories-orb-weaver-mouse-joystick-firm/e82f9002-512a-4802-9bdb-a1d7748ec4c8/scratchpad/bench35/bench35_fixed.uf2 (not the bundled one: no checksum or version to compare)
+
+About to update 2 board(s), one at a time:
+  E4654C159F234234  /dev/ttyACM1
+  E4654C159F504534  /dev/ttyACM0
+Stop any running pyControl task first: a board restarts during its update and its
+motor is unpowered until a task raises the rail again.
+
+Board E4654C159F234234 on /dev/ttyACM1
+  restarting it into the bootloader
+    waiting for the RPI-RP2 drive
+  writing the image to /media/peter/RPI-RP2
+    waiting for the board to come back
+  back as E4654C159F234234 on /dev/ttyACM1
+
+Board E4654C159F504534 on /dev/ttyACM0
+  restarting it into the bootloader
+    waiting for the RPI-RP2 drive
+  writing the image to /media/peter/RPI-RP2
+    waiting for the board to come back
+  back as E4654C159F504534 on /dev/ttyACM0
+
+Summary
+  E4654C159F234234  updated
+  E4654C159F504534  updated
+
+Reading back through the pyboard on /dev/ttyACM2
+  left  (port 1): serial E4654C159F504534  fw v1.0.2-2-gfe4b63d-dirty  travel -35.0 .. 0.0 deg
+  right (port 4): serial E4654C159F234234  fw v1.0.2-2-gfe4b63d-dirty  travel -35.0 .. 0.0 deg
+
+Done. Record the version in setup_log.md (README.md has the entry to paste).
+exit 0
+10:06:25

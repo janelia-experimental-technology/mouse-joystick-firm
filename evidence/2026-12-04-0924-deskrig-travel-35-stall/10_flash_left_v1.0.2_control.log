@@ -1,0 +1,22 @@
+10:22:01
+Image mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2, firmware v1.0.2, checksum ok
+
+About to update 1 board(s), one at a time:
+  E4654C159F504534  /dev/ttyACM0
+Stop any running pyControl task first: a board restarts during its update and its
+motor is unpowered until a task raises the rail again.
+
+Board E4654C159F504534 on /dev/ttyACM0
+  restarting it into the bootloader
+    waiting for the RPI-RP2 drive
+  writing the image to /media/peter/RPI-RP2
+    waiting for the board to come back
+  back as E4654C159F504534 on /dev/ttyACM0
+
+Summary
+  E4654C159F504534  updated
+
+Reading back through the pyboard on /dev/ttyACM2
+  left  (port 1): serial E4654C159F504534  fw v1.0.2  travel -30.0 .. 0.0 deg
+  right (port 4): serial E4654C159F234234  fw v1.0.2-2-gfe4b63d-dirty  travel -35.0 .. 0.0 deg   <-- expected v1.0.2   <-- expected travel_lo -30.0
+exit 1

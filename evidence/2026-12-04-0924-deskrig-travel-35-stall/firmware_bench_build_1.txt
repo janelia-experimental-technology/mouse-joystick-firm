@@ -1,0 +1,6 @@
+bench build: v1.0.2-2-gfe4b63d-dirty, examples/PyControlLinkQp, mouse_joystick_qp_rev2
+sha256 ad9709cfeeb8780de63ab11f18ea2489ff92630ef18150d5c156fa43833c7ee4  size 287232
+sources differing from v1.0.2:
+ src/Conversions.hpp | 48 +++++++++++++++++++++++++++++-------------------
+ src/TmcMotion.hpp   |  4 ++--
+ 2 files changed, 31 insertions(+), 21 deletions(-)

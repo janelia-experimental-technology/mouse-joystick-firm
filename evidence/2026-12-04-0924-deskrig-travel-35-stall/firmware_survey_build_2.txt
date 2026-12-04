@@ -1,0 +1,1 @@
+survey build 2: v1.0.2-2-gfe4b63d-dirty with the signed follow check (src/FollowCheck.hpp) and kTravelLoDeg = -75.0f (a temporary edit, not kept), sha256 90f4448c1030a2470a226e1556e45229eab42f931dfb527d0544088fe790f3b9

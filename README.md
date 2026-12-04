@@ -36,8 +36,15 @@ again: a lever can be commanded from the park to −30° instead of −10.125°
 from); the protocol and the pyControl files are unchanged. It ran on the
 desk rig first (`evidence/2026-12-02-0908-deskrig-travel-limit/`) and
 reaches Rig 1 from the rig PC, through the image and the updater in
-`joystick-rig/firmware/mouse-joystick/`; Rig 1's boards run `v1.0.1` until
-then.
+`joystick-rig/firmware/mouse-joystick/`; the researcher put it on Rig 1's
+boards that way on 2026-12-03 (the rig repository's `setup_log.md`).
+`v1.0.3` (2026-12-04) moves the same limit to −35° and makes the stall
+detector's ratio signed (`src/FollowCheck.hpp`, now held by host tests): a
+lever driven into its far stop on the desk rig dropped back a motor pole,
+the drop-back counted as following, and the fault came after 10° of
+commanded travel past the stop in four stalls of six; it now comes within
+4.4° and 0.12 s (`evidence/2026-12-04-0924-deskrig-travel-35-stall/`). The
+protocol and the pyControl files are unchanged again.
 
 ## Read This First
 

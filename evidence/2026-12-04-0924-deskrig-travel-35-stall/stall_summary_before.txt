@@ -1,0 +1,7 @@
+left_survey.log              to  -75.00: stop  -54.366  FAULT  289 ms after contact, ramp 10.69 deg past the lever (xactual  -65.060), rotor dropped back 3.5 deg
+left_band_before.log         to  -75.00: stop  -54.274  FAULT  273 ms after contact, ramp 10.24 deg past the lever (xactual  -64.512), rotor dropped back 2.9 deg
+left_band_before.log         to  -44.27: stop  -55.174  FAULT  160 ms after contact, ramp -0.07 deg past the lever (xactual  -55.104)
+left_repeat_before.log       to  -75.00: stop  -55.174  FAULT  101 ms after contact, ramp  3.61 deg past the lever (xactual  -58.781)
+left_repeat_before.log       to  -75.00: stop  -55.174  FAULT  282 ms after contact, ramp 10.52 deg past the lever (xactual  -65.693), rotor dropped back 2.8 deg
+left_repeat_before.log       to  -75.00: stop  -55.174  FAULT   86 ms after contact, ramp  2.92 deg past the lever (xactual  -58.092)
+left_repeat_before.log       to  -75.00: stop  -55.083  FAULT  287 ms after contact, ramp 10.26 deg past the lever (xactual  -65.341), rotor dropped back 3.1 deg

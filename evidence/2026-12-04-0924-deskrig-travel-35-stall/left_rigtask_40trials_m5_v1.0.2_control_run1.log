@@ -1,0 +1,534 @@
+pyControl v2.1.1 at /home/peter/Repositories/github/pycontrol-code; hardware definition hardware_definition_joystick_261007.py; task joystick_trial
+
+Micropython version: 1.261
+Framework version: 2.1.1
+pyboard unique id b'[\x003\x00\x0bQ323459', MicroPython 1.261, framework True 2.1.1
+
+Transferring hardware definition to pyboard. OK
+
+Transferring state machine joystick_trial to pyboard. OK
+variables: {'n_push': 0, 'iti_ms': 3000, 'ack_seq___': -1, 'serial': '', 'board': 'right', 'brake_ncm': 1.0, 'max_resends': 3, 'touch_ncm': 0.3, 'heartbeat_interval': 40, 'home_each_trial': 0, 'push_degrees': 5.0, 'event_timeout_ms': 10000, 'resends___': 0, 'n_trials': 20, 'reply_timeout_ms': 500, 'present_degrees': -5.0, 'phase': 'idle', 'pull_degrees': 5.0, 'reward_duration': 50, 'trial': 0, 'watch_timeout_ms': 10000, 'n_pull': 0, 'n_nomove': 0}
+set board = 'left': True
+set present_degrees = -5.0: True
+set n_trials = 40: True
+set iti_ms = 1000: True
+set watch_timeout_ms = 1000: True
+0.000	variable	run_start	{
+			"ack_seq___": -1
+			"board": left
+			"brake_ncm": 1.0
+			"event_timeout_ms": 10000
+			"heartbeat_interval": 40
+			"home_each_trial": 0
+			"iti_ms": 1000
+			"max_resends": 3
+			"n_nomove": 0
+			"n_pull": 0
+			"n_push": 0
+			"n_trials": 40
+			"phase": idle
+			"present_degrees": -5.0
+			"pull_degrees": 5.0
+			"push_degrees": 5.0
+			"reply_timeout_ms": 500
+			"resends___": 0
+			"reward_duration": 50
+			"serial": 
+			"touch_ncm": 0.3
+			"trial": 0
+			"watch_timeout_ms": 1000
+			}
+0.001	print	task	identifying the left board
+0.003	state		identifying
+0.003	event	sync	rsync
+0.004	print	task	cam_trigger outputting pulses at 150Hz
+0.018	event	input	joystick_L
+0.023	print	task	board serial E4654C159F504534 fw v1.0.2 hw rev2 proto 2 caps motion+home+instr+hv+watch+fetch+stream+cfg+angout+brake+torque
+0.023	state		powering
+0.024	print	task	raising the motor rail
+0.157	event	sync	rsync
+0.192	event	input	joystick_L
+0.193	state		homing
+0.198	event	input	joystick_L
+0.300	event	input	joystick_L
+0.303	event	input	joystick_L
+0.330	event	input	joystick_L
+0.371	event	input	joystick_L
+0.412	event	input	joystick_L
+0.453	event	input	joystick_L
+0.494	event	input	joystick_L
+0.535	event	input	joystick_L
+0.576	event	input	joystick_L
+0.617	event	input	joystick_L
+0.658	event	input	joystick_L
+0.699	event	input	joystick_L
+0.740	event	input	joystick_L
+0.781	event	input	joystick_L
+0.822	event	input	joystick_L
+0.863	event	input	joystick_L
+0.904	event	input	joystick_L
+0.945	event	input	joystick_L
+0.986	event	input	joystick_L
+1.027	event	input	joystick_L
+1.068	event	input	joystick_L
+1.112	event	input	joystick_L
+1.114	print	task	ev HOMED t=9105967 {'angle': '0.0'}
+1.115	state		arming
+1.140	event	input	joystick_L
+1.141	state		presenting
+1.141	print	task	trial 1 of 40: presenting at -5.0 deg
+1.146	event	input	joystick_L
+1.151	event	input	joystick_L
+1.192	event	input	joystick_L
+1.233	event	input	joystick_L
+1.274	event	input	joystick_L
+1.293	event	sync	rsync
+1.315	event	input	joystick_L
+1.356	event	input	joystick_L
+1.397	event	input	joystick_L
+1.438	event	input	joystick_L
+1.479	event	input	joystick_L
+1.496	event	input	joystick_L
+1.498	print	task	ev TARGET t=9490971 {'angle': '-4.95'}
+1.498	state		braking
+1.503	event	input	joystick_L
+1.517	event	input	joystick_L
+1.520	print	task	ev RELEASED t=9508969 {'angle': '-4.95', 'torque': '0.453', 'brake': '1.0'}
+1.521	state		watching
+1.529	event	input	joystick_L
+1.529	event	input	joystick_L
+1.532	event	input	joystick_L
+1.562	event	input	joystick_L
+1.603	event	input	joystick_L
+1.643	event	input	joystick_L
+1.684	event	input	joystick_L
+1.725	event	input	joystick_L
+1.766	event	input	joystick_L
+1.807	event	input	joystick_L
+1.849	event	input	joystick_L
+1.889	event	input	joystick_L
+1.930	event	input	joystick_L
+1.972	event	input	joystick_L
+2.013	event	input	joystick_L
+2.054	event	input	joystick_L
+2.095	event	input	joystick_L
+2.135	event	input	joystick_L
+2.177	event	input	joystick_L
+2.217	event	input	joystick_L
+2.259	event	input	joystick_L
+2.299	event	input	joystick_L
+2.341	event	input	joystick_L
+2.381	event	input	joystick_L
+2.422	event	input	joystick_L
+2.463	event	input	joystick_L
+2.504	event	input	joystick_L
+2.535	event	input	joystick_L
+2.536	print	task	ev NOMOVE t=10527517 {'angle': '-4.591', 'torque': '-0.031'}
+2.545	event	input	joystick_L
+2.586	event	input	joystick_L
+2.606	event	sync	rsync
+2.627	event	input	joystick_L
+2.668	event	input	joystick_L
+2.709	event	input	joystick_L
+2.750	event	input	joystick_L
+2.791	event	input	joystick_L
+2.832	event	input	joystick_L
+2.873	event	input	joystick_L
+2.914	event	input	joystick_L
+2.955	event	input	joystick_L
+2.996	event	input	joystick_L
+3.037	event	input	joystick_L
+3.078	event	input	joystick_L
+3.119	event	input	joystick_L
+3.160	event	input	joystick_L
+3.201	event	input	joystick_L
+3.242	event	input	joystick_L
+3.284	event	input	joystick_L
+3.324	event	input	joystick_L
+3.365	event	input	joystick_L
+3.406	event	input	joystick_L
+3.447	event	input	joystick_L
+3.488	event	input	joystick_L
+3.529	event	input	joystick_L
+3.544	event	input	joystick_L
+3.549	print	task	ev TRIAL t=11527517 {'a_peak': '-0.359', 'tq_out': '-0.031', 't_rel': '9508969', 't_touch': '', 'a0': '-4.95', 'dur_thr': '0', 't_move': '', 't_out': '10527517', 'tq_peak': '-0.066', 'outcome': 'NOMOVE', 'a_end': '-0.359'}
+3.550	state		parking
+3.580	event	input	joystick_L
+3.581	event	input	joystick_L
+3.611	event	input	joystick_L
+3.651	event	input	joystick_L
+3.693	event	input	joystick_L
+3.734	event	input	joystick_L
+3.775	event	input	joystick_L
+3.782	event	sync	rsync
+3.816	event	input	joystick_L
+3.858	event	input	joystick_L
+3.898	event	input	joystick_L
+3.939	event	input	joystick_L
+3.980	event	input	joystick_L
+4.021	event	input	joystick_L
+4.062	event	input	joystick_L
+4.103	event	input	joystick_L
+4.145	event	input	joystick_L
+4.147	print	task	ev TARGET t=12138977 {'angle': '0.0'}
+4.147	state		iti
+4.185	event	input	joystick_L
+4.226	event	input	joystick_L
+4.266	event	input	joystick_L
+4.308	event	input	joystick_L
+4.349	event	input	joystick_L
+4.390	event	input	joystick_L
+4.431	event	input	joystick_L
+4.472	event	input	joystick_L
+4.512	event	input	joystick_L
+4.554	event	input	joystick_L
+4.595	event	input	joystick_L
+4.636	event	input	joystick_L
+4.675	event	sync	rsync
+4.677	event	input	joystick_L
+4.718	event	input	joystick_L
+4.759	event	input	joystick_L
+4.799	event	input	joystick_L
+4.841	event	input	joystick_L
+4.882	event	input	joystick_L
+4.923	event	input	joystick_L
+4.964	event	input	joystick_L
+5.004	event	input	joystick_L
+5.046	event	input	joystick_L
+5.087	event	input	joystick_L
+5.128	event	input	joystick_L
+5.147	state		presenting
+5.147	print	task	trial 2 of 40: presenting at -5.0 deg
+5.153	event	input	joystick_L
+5.169	event	input	joystick_L
+5.210	event	input	joystick_L
+5.251	event	input	joystick_L
+5.293	event	input	joystick_L
+5.333	event	input	joystick_L
+5.374	event	input	joystick_L
+5.415	event	input	joystick_L
+5.456	event	input	joystick_L
+5.496	event	input	joystick_L
+5.538	event	input	joystick_L
+5.579	event	input	joystick_L
+5.620	event	input	joystick_L
+5.648	event	input	joystick_L
+5.650	print	task	ev TARGET t=13642981 {'angle': '-4.95'}
+5.650	state		braking
+5.656	event	input	joystick_L
+5.660	event	input	joystick_L
+5.669	event	input	joystick_L
+5.671	print	task	ev RELEASED t=13660971 {'angle': '-4.95', 'torque': '-0.097', 'brake': '1.0'}
+5.671	state		watching
+5.680	event	input	joystick_L
+5.682	event	input	joystick_L
+5.702	event	input	joystick_L
+5.743	event	input	joystick_L
+5.785	event	input	joystick_L
+5.825	event	input	joystick_L
+5.866	event	input	joystick_L
+5.907	event	input	joystick_L
+5.949	event	input	joystick_L
+5.989	event	input	joystick_L
+6.031	event	input	joystick_L
+6.072	event	input	joystick_L
+6.115	event	input	joystick_L
+6.157	event	input	joystick_L
+6.158	event	sync	rsync
+6.198	event	input	joystick_L
+6.238	event	input	joystick_L
+6.280	event	input	joystick_L
+6.320	event	input	joystick_L
+6.362	event	input	joystick_L
+6.402	event	input	joystick_L
+6.443	event	input	joystick_L
+6.485	event	input	joystick_L
+6.519	event	sync	rsync
+6.525	event	input	joystick_L
+6.567	event	input	joystick_L
+6.607	event	input	joystick_L
+6.649	event	input	joystick_L
+6.690	event	input	joystick_L
+6.730	event	input	joystick_L
+6.771	event	input	joystick_L
+6.813	event	input	joystick_L
+6.853	event	input	joystick_L
+6.894	event	input	joystick_L
+6.935	event	input	joystick_L
+6.976	event	input	joystick_L
+7.010	event	sync	rsync
+7.018	event	input	joystick_L
+7.058	event	input	joystick_L
+7.100	event	input	joystick_L
+7.140	event	input	joystick_L
+7.181	event	input	joystick_L
+7.222	event	input	joystick_L
+7.264	event	input	joystick_L
+7.304	event	input	joystick_L
+7.346	event	input	joystick_L
+7.386	event	input	joystick_L
+7.428	event	input	joystick_L
+7.468	event	input	joystick_L
+7.510	event	input	joystick_L
+7.551	event	input	joystick_L
+7.591	event	input	joystick_L
+7.633	event	input	joystick_L
+7.673	event	input	joystick_L
+7.715	event	input	joystick_L
+7.755	event	input	joystick_L
+7.797	event	input	joystick_L
+7.837	event	input	joystick_L
+7.879	event	input	joystick_L
+7.919	event	input	joystick_L
+7.961	event	input	joystick_L
+8.001	event	input	joystick_L
+8.043	event	input	joystick_L
+8.088	event	input	joystick_L
+8.129	event	input	joystick_L
+8.171	event	input	joystick_L
+8.211	event	input	joystick_L
+8.253	event	input	joystick_L
+8.293	event	input	joystick_L
+8.335	event	input	joystick_L
+8.375	event	input	joystick_L
+8.417	event	input	joystick_L
+8.457	event	input	joystick_L
+8.499	event	input	joystick_L
+8.539	event	input	joystick_L
+8.581	event	input	joystick_L
+8.621	event	input	joystick_L
+8.662	event	input	joystick_L
+8.704	event	input	joystick_L
+8.744	event	input	joystick_L
+8.786	event	input	joystick_L
+8.826	event	input	joystick_L
+8.844	event	sync	rsync
+8.868	event	input	joystick_L
+8.908	event	input	joystick_L
+8.950	event	input	joystick_L
+8.991	event	input	joystick_L
+9.031	event	input	joystick_L
+9.073	event	input	joystick_L
+9.113	event	input	joystick_L
+9.155	event	input	joystick_L
+9.195	event	input	joystick_L
+9.237	event	input	joystick_L
+9.277	event	input	joystick_L
+9.319	event	input	joystick_L
+9.359	event	input	joystick_L
+9.371	event	sync	rsync
+9.401	event	input	joystick_L
+9.441	event	input	joystick_L
+9.483	event	input	joystick_L
+9.523	event	input	joystick_L
+9.564	event	input	joystick_L
+9.606	event	input	joystick_L
+9.646	event	input	joystick_L
+9.688	event	input	joystick_L
+9.728	event	input	joystick_L
+9.770	event	input	joystick_L
+9.794	event	sync	rsync
+9.810	event	input	joystick_L
+9.851	event	input	joystick_L
+9.892	event	input	joystick_L
+9.934	event	input	joystick_L
+9.974	event	input	joystick_L
+10.016	event	input	joystick_L
+10.056	event	input	joystick_L
+10.097	event	input	joystick_L
+10.139	event	input	joystick_L
+10.179	event	input	joystick_L
+10.220	event	input	joystick_L
+10.261	event	input	joystick_L
+10.303	event	input	joystick_L
+10.343	event	input	joystick_L
+10.385	event	input	joystick_L
+10.425	event	input	joystick_L
+10.467	event	input	joystick_L
+10.507	event	input	joystick_L
+10.549	event	input	joystick_L
+10.590	event	input	joystick_L
+10.630	event	input	joystick_L
+10.672	event	input	joystick_L
+10.712	event	input	joystick_L
+10.754	event	input	joystick_L
+10.794	event	input	joystick_L
+10.836	event	input	joystick_L
+10.876	event	input	joystick_L
+10.917	event	input	joystick_L
+10.958	event	input	joystick_L
+10.999	event	input	joystick_L
+11.041	event	input	joystick_L
+11.082	event	input	joystick_L
+11.122	event	input	joystick_L
+11.164	event	input	joystick_L
+11.204	event	input	joystick_L
+11.246	event	input	joystick_L
+11.286	event	input	joystick_L
+11.327	event	input	joystick_L
+11.369	event	input	joystick_L
+11.374	event	sync	rsync
+11.409	event	input	joystick_L
+11.451	event	input	joystick_L
+11.491	event	input	joystick_L
+11.532	event	input	joystick_L
+11.573	event	input	joystick_L
+11.614	event	input	joystick_L
+11.656	event	input	joystick_L
+11.696	event	input	joystick_L
+11.737	event	input	joystick_L
+11.778	event	input	joystick_L
+11.820	event	input	joystick_L
+11.860	event	input	joystick_L
+11.902	event	input	joystick_L
+11.942	event	input	joystick_L
+11.983	event	input	joystick_L
+12.028	event	input	joystick_L
+12.068	event	input	joystick_L
+12.110	event	input	joystick_L
+12.150	event	input	joystick_L
+12.191	event	input	joystick_L
+12.233	event	input	joystick_L
+12.273	event	input	joystick_L
+12.315	event	input	joystick_L
+12.356	event	input	joystick_L
+12.397	event	input	joystick_L
+12.437	event	input	joystick_L
+12.479	event	input	joystick_L
+12.519	event	input	joystick_L
+12.561	event	input	joystick_L
+12.601	event	input	joystick_L
+12.643	event	input	joystick_L
+12.683	event	input	joystick_L
+12.725	event	input	joystick_L
+12.760	event	sync	rsync
+12.765	event	input	joystick_L
+12.806	event	input	joystick_L
+12.847	event	input	joystick_L
+12.888	event	input	joystick_L
+12.930	event	input	joystick_L
+12.970	event	input	joystick_L
+13.011	event	input	joystick_L
+13.052	event	input	joystick_L
+13.094	event	input	joystick_L
+13.134	event	input	joystick_L
+13.175	event	input	joystick_L
+13.217	event	input	joystick_L
+13.257	event	input	joystick_L
+13.299	event	input	joystick_L
+13.339	event	input	joystick_L
+13.380	event	input	joystick_L
+13.421	event	input	joystick_L
+13.462	event	input	joystick_L
+13.504	event	input	joystick_L
+13.544	event	input	joystick_L
+13.586	event	input	joystick_L
+13.626	event	input	joystick_L
+13.667	event	input	joystick_L
+13.708	event	input	joystick_L
+13.750	event	input	joystick_L
+13.790	event	input	joystick_L
+13.831	event	input	joystick_L
+13.873	event	input	joystick_L
+13.882	event	sync	rsync
+13.913	event	input	joystick_L
+13.955	event	input	joystick_L
+13.995	event	input	joystick_L
+14.037	event	input	joystick_L
+14.077	event	input	joystick_L
+14.118	event	input	joystick_L
+14.160	event	input	joystick_L
+14.200	event	input	joystick_L
+14.242	event	input	joystick_L
+14.283	event	input	joystick_L
+14.323	event	input	joystick_L
+14.364	event	input	joystick_L
+14.405	event	input	joystick_L
+14.447	event	input	joystick_L
+14.487	event	input	joystick_L
+14.528	event	input	joystick_L
+14.570	event	input	joystick_L
+14.610	event	input	joystick_L
+14.652	event	input	joystick_L
+14.692	event	input	joystick_L
+14.733	event	input	joystick_L
+14.774	event	input	joystick_L
+14.815	event	input	joystick_L
+14.857	event	input	joystick_L
+14.897	event	input	joystick_L
+14.903	event	sync	rsync
+14.939	event	input	joystick_L
+14.979	event	input	joystick_L
+15.020	event	input	joystick_L
+15.061	event	input	joystick_L
+15.103	event	input	joystick_L
+15.143	event	input	joystick_L
+15.184	event	input	joystick_L
+15.226	event	input	joystick_L
+15.266	event	input	joystick_L
+15.308	event	input	joystick_L
+15.348	event	input	joystick_L
+15.390	event	input	joystick_L
+15.430	event	input	joystick_L
+15.471	event	input	joystick_L
+15.513	event	input	joystick_L
+15.553	event	input	joystick_L
+15.595	event	input	joystick_L
+15.635	event	input	joystick_L
+15.676	event	input	joystick_L
+15.718	event	input	joystick_L
+15.758	event	input	joystick_L
+15.799	event	input	joystick_L
+15.841	event	input	joystick_L
+15.882	event	input	joystick_L
+15.922	event	input	joystick_L
+15.964	event	input	joystick_L
+16.009	event	input	joystick_L
+16.050	event	input	joystick_L
+16.091	event	input	joystick_L
+16.132	event	input	joystick_L
+16.173	event	input	joystick_L
+16.214	event	input	joystick_L
+16.256	event	input	joystick_L
+16.296	event	input	joystick_L
+16.337	event	input	joystick_L
+16.379	event	input	joystick_L
+16.419	event	input	joystick_L
+16.460	event	input	joystick_L
+16.494	event	sync	rsync
+16.502	event	input	joystick_L
+16.542	event	input	joystick_L
+16.584	event	input	joystick_L
+16.624	event	input	joystick_L
+16.666	event	input	joystick_L
+16.680	print	task	no reply in watching - ending the session
+16.680	state		faulted
+16.680	print	task	FAULTED - reading the fault mask, then ending the session
+16.685	event	input	joystick_L
+16.686	print	task	faults {'mask': '0'}
+16.687	variable	run_end	{
+			"ack_seq___": -1
+			"board": left
+			"brake_ncm": 1.0
+			"event_timeout_ms": 10000
+			"heartbeat_interval": 40
+			"home_each_trial": 0
+			"iti_ms": 1000
+			"max_resends": 3
+			"n_nomove": 1
+			"n_pull": 0
+			"n_push": 0
+			"n_trials": 40
+			"phase": faulted
+			"present_degrees": -5.0
+			"pull_degrees": 5.0
+			"push_degrees": 5.0
+			"reply_timeout_ms": 500
+			"resends___": 0
+			"reward_duration": 50
+			"serial": E4654C159F504534
+			"touch_ncm": 0.3
+			"trial": 2
+			"watch_timeout_ms": 1000
+			}
+-> /home/peter/Repositories/orb-weaver/mouse-joystick-firm/evidence/2026-12-04-0924-deskrig-travel-35-stall/left_rigtask_40trials_m5_v1.0.2_control_run1.json

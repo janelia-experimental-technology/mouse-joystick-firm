@@ -1,0 +1,1 @@
+survey build: v1.0.2-2-gfe4b63d-dirty with kTravelLoDeg = -75.0f (a temporary edit, not kept), sha256 5951c1dff7219d5f908ff9fc86c715581db55f7e7b989e8c851c431ac19f4584

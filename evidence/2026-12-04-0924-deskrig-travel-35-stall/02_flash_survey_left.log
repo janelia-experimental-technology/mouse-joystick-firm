@@ -1,0 +1,25 @@
+survey build: v1.0.2-2-gfe4b63d-dirty with kTravelLoDeg = -75.0f (a temporary edit, not kept), sha256 5951c1dff7219d5f908ff9fc86c715581db55f7e7b989e8c851c431ac19f4584
+09:29:30
+Image /tmp/claude-1001/-home-peter-Repositories-orb-weaver-mouse-joystick-firm/e82f9002-512a-4802-9bdb-a1d7748ec4c8/scratchpad/bench35/survey75.uf2 (not the bundled one: no checksum or version to compare)
+
+About to update 1 board(s), one at a time:
+  E4654C159F504534  /dev/ttyACM1
+Stop any running pyControl task first: a board restarts during its update and its
+motor is unpowered until a task raises the rail again.
+
+Board E4654C159F504534 on /dev/ttyACM1
+  restarting it into the bootloader
+    waiting for the RPI-RP2 drive
+  writing the image to /media/peter/RPI-RP2
+    waiting for the board to come back
+  back as E4654C159F504534 on /dev/ttyACM1
+
+Summary
+  E4654C159F504534  updated
+
+Reading back through the pyboard on /dev/ttyACM2
+  left  (port 1): serial E4654C159F504534  fw v1.0.2-2-gfe4b63d-dirty  travel -75.0 .. 0.0 deg
+  right (port 4): serial E4654C159F234234  fw v1.0.2-2-gfe4b63d-dirty  travel -35.0 .. 0.0 deg
+
+Done. Record the version in setup_log.md (README.md has the entry to paste).
+exit 0

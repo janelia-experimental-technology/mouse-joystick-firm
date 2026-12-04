@@ -1,0 +1,6 @@
+# stall_probe board=left uart=4 steps=[('move', -35.0), ('move', -75.0), ('recover',), ('move', -20.0)]
+# host start 2026-12-04 09:29:52
+Traceback (most recent call last):
+  File "<stdin>", line 63
+SyntaxError: invalid syntax
+# host end 09:33:52 (TIMED OUT)

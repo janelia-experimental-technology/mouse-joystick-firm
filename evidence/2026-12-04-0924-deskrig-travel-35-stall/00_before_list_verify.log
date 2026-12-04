@@ -1,0 +1,15 @@
+09:24:53
+Joystick boards running firmware: 2
+  E4654C159F234234  /dev/ttyACM0
+  E4654C159F504534  /dev/ttyACM1
+Boards in their bootloader (RPI-RP2 drives): 0
+pyControl pyboard: /dev/ttyACM2
+Python 3.14.0, pyserial 3.5
+exit 0
+09:24:53
+Image mouse-joystick-firm-v1.0.2-mouse_joystick_qp_rev2.uf2, firmware v1.0.2, checksum ok
+
+Reading back through the pyboard on /dev/ttyACM2
+  left  (port 1): serial E4654C159F504534  fw v1.0.2  travel -30.0 .. 0.0 deg
+  right (port 4): serial E4654C159F234234  fw v1.0.2  travel -30.0 .. 0.0 deg
+exit 0

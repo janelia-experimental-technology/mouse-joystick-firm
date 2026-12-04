@@ -1,0 +1,1497 @@
+{
+ "pycontrol": "2.1.1",
+ "hwd": "mouse_joystick_bringup",
+ "task": "mouse_joystick_check",
+ "log": [
+  {
+   "t_ns": 1536545050,
+   "kind": "board_print",
+   "text": "\nMicropython version: 1.261"
+  },
+  {
+   "t_ns": 1536569345,
+   "kind": "board_print",
+   "text": "Framework version: 2.1.1"
+  },
+  {
+   "t_ns": 1542401293,
+   "kind": "board_print",
+   "text": "\nTransferring hardware definition to pyboard."
+  },
+  {
+   "t_ns": 4324390654,
+   "kind": "board_print",
+   "text": " OK"
+  },
+  {
+   "t_ns": 5733638377,
+   "kind": "board_print",
+   "text": "\nTransferring state machine mouse_joystick_check to pyboard. "
+  },
+  {
+   "t_ns": 8554601131,
+   "kind": "board_print",
+   "text": "OK"
+  },
+  {
+   "t_ns": 8704576806,
+   "kind": "board_print",
+   "text": "0.000\tvariable\trun_start\t{\n\t\t\t\"ang_hi\": 0.0\n\t\t\t\"ang_lo\": -35.0\n\t\t\t\"angout\": 0\n\t\t\t\"board\": left\n\t\t\t\"brake_ncm\": 1.0\n\t\t\t\"do_brake\": 0\n\t\t\t\"do_move\": 1\n\t\t\t\"heartbeat_interval\": 40\n\t\t\t\"hold\": 0\n\t\t\t\"instr\": 1\n\t\t\t\"move_degrees\": -35.0\n\t\t\t\"outcome\": \n\t\t\t\"park\": 1\n\t\t\t\"phase\": identifying\n\t\t\t\"probe_i\": 0\n\t\t\t\"pull_degrees\": 5.0\n\t\t\t\"push_degrees\": 5.0\n\t\t\t\"serial\": \n\t\t\t\"status_period_ms\": 2000\n\t\t\t\"touch_ncm\": 0.3\n\t\t\t\"watch_timeout_ms\": 10000\n\t\t\t\"wdt_ms\": 0\n\t\t\t}\n0.001\tprint\ttask\tidentifying the left board\n0.002\tstate\t\tidentifying\n0.003\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 8725349167,
+   "kind": "board_print",
+   "text": "0.019\tevent\tinput\tjoystick_L\n0.024\tprint\ttask\tboard serial E4654C159F504534 fw v1.0.2-2-gfe4b63d-dirty hw rev2 proto 2 caps motion+home+instr+hv+watch+fetch+stream+cfg+angout+brake+torque\n0.024\tstate\t\tpowering\n0.024\tprint\ttask\traising the motor rail\n"
+  },
+  {
+   "t_ns": 8899043012,
+   "kind": "board_print",
+   "text": "0.192\tevent\tinput\tjoystick_L\n0.193\tstate\t\thoming\n0.194\tprint\ttask\thoming\n0.199\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 8960421767,
+   "kind": "board_print",
+   "text": "0.254\tevent\tinput\tjoystick_L\n0.257\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 8991177627,
+   "kind": "board_print",
+   "text": "0.289\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9032124962,
+   "kind": "board_print",
+   "text": "0.330\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9072979019,
+   "kind": "board_print",
+   "text": "0.371\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9113903175,
+   "kind": "board_print",
+   "text": "0.412\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9154860713,
+   "kind": "board_print",
+   "text": "0.453\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9195809436,
+   "kind": "board_print",
+   "text": "0.494\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9236758038,
+   "kind": "board_print",
+   "text": "0.535\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9277722685,
+   "kind": "board_print",
+   "text": "0.576\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9318681893,
+   "kind": "board_print",
+   "text": "0.617\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9359655177,
+   "kind": "board_print",
+   "text": "0.658\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9400509291,
+   "kind": "board_print",
+   "text": "0.699\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9441461501,
+   "kind": "board_print",
+   "text": "0.740\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9482421564,
+   "kind": "board_print",
+   "text": "0.781\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9523243806,
+   "kind": "board_print",
+   "text": "0.822\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9564112720,
+   "kind": "board_print",
+   "text": "0.863\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9605065174,
+   "kind": "board_print",
+   "text": "0.904\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9646023803,
+   "kind": "board_print",
+   "text": "0.945\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9686951937,
+   "kind": "board_print",
+   "text": "0.986\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9727928593,
+   "kind": "board_print",
+   "text": "1.027\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9769013170,
+   "kind": "board_print",
+   "text": "1.064\tevent\tinput\tjoystick_L\n1.066\tprint\ttask\tev HOMED t=186398031 {'angle': '0.0'}\n1.066\tstate\t\tarming\n"
+  },
+  {
+   "t_ns": 9800245026,
+   "kind": "board_print",
+   "text": "1.091\tevent\tinput\tjoystick_L\n1.092\tstate\t\tmoving\n1.093\tprint\ttask\tpresenting: moving to -35.0 deg\n1.093\tevent\tinput\tjoystick_L\n1.098\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9810545187,
+   "kind": "board_print",
+   "text": "1.111\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9851245783,
+   "kind": "board_print",
+   "text": "1.152\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9892115290,
+   "kind": "board_print",
+   "text": "1.193\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9932994404,
+   "kind": "board_print",
+   "text": "1.234\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 9973781641,
+   "kind": "board_print",
+   "text": "1.275\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10014591200,
+   "kind": "board_print",
+   "text": "1.316\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10055313022,
+   "kind": "board_print",
+   "text": "1.357\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10096187816,
+   "kind": "board_print",
+   "text": "1.398\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10147371690,
+   "kind": "board_print",
+   "text": "1.439\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10188154561,
+   "kind": "board_print",
+   "text": "1.480\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10228991484,
+   "kind": "board_print",
+   "text": "1.521\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10269858358,
+   "kind": "board_print",
+   "text": "1.562\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10310739859,
+   "kind": "board_print",
+   "text": "1.603\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10351698281,
+   "kind": "board_print",
+   "text": "1.644\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10392470801,
+   "kind": "board_print",
+   "text": "1.685\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10433458008,
+   "kind": "board_print",
+   "text": "1.726\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10474316138,
+   "kind": "board_print",
+   "text": "1.767\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10515025840,
+   "kind": "board_print",
+   "text": "1.808\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10555975327,
+   "kind": "board_print",
+   "text": "1.849\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10596932713,
+   "kind": "board_print",
+   "text": "1.890\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10637890928,
+   "kind": "board_print",
+   "text": "1.931\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10678781116,
+   "kind": "board_print",
+   "text": "1.972\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10719580851,
+   "kind": "board_print",
+   "text": "2.013\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10760474218,
+   "kind": "board_print",
+   "text": "2.054\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10801447513,
+   "kind": "board_print",
+   "text": "2.095\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10842238778,
+   "kind": "board_print",
+   "text": "2.135\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10883040253,
+   "kind": "board_print",
+   "text": "2.177\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10923942908,
+   "kind": "board_print",
+   "text": "2.218\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 10964798132,
+   "kind": "board_print",
+   "text": "2.259\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11006004632,
+   "kind": "board_print",
+   "text": "2.296\tevent\tinput\tjoystick_L\n2.298\tprint\ttask\tev TARGET t=187630040 {'angle': '-34.924'}\n2.298\tstate\t\tdone\n2.299\tprint\ttask\tbring-up sequence complete; serial E4654C159F504534 outcome \n2.302\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11046942561,
+   "kind": "board_print",
+   "text": "2.343\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11087898567,
+   "kind": "board_print",
+   "text": "2.383\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11128831897,
+   "kind": "board_print",
+   "text": "2.425\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11169783024,
+   "kind": "board_print",
+   "text": "2.466\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11210733503,
+   "kind": "board_print",
+   "text": "2.507\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11251689074,
+   "kind": "board_print",
+   "text": "2.548\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11292545837,
+   "kind": "board_print",
+   "text": "2.589\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11333464579,
+   "kind": "board_print",
+   "text": "2.630\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11374433649,
+   "kind": "board_print",
+   "text": "2.671\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11415290693,
+   "kind": "board_print",
+   "text": "2.712\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11456113528,
+   "kind": "board_print",
+   "text": "2.753\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11496829609,
+   "kind": "board_print",
+   "text": "2.794\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11537598989,
+   "kind": "board_print",
+   "text": "2.835\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11578455052,
+   "kind": "board_print",
+   "text": "2.876\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11619368377,
+   "kind": "board_print",
+   "text": "2.917\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11660099956,
+   "kind": "board_print",
+   "text": "2.958\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11701066666,
+   "kind": "board_print",
+   "text": "2.999\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11741931627,
+   "kind": "board_print",
+   "text": "3.040\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11782872198,
+   "kind": "board_print",
+   "text": "3.081\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11823841804,
+   "kind": "board_print",
+   "text": "3.122\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11864721165,
+   "kind": "board_print",
+   "text": "3.163\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11905518877,
+   "kind": "board_print",
+   "text": "3.204\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11946465528,
+   "kind": "board_print",
+   "text": "3.245\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 11987124083,
+   "kind": "board_print",
+   "text": "3.286\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12028245427,
+   "kind": "board_print",
+   "text": "3.327\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12069113965,
+   "kind": "board_print",
+   "text": "3.368\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12109987274,
+   "kind": "board_print",
+   "text": "3.409\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12150943411,
+   "kind": "board_print",
+   "text": "3.450\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12191915042,
+   "kind": "board_print",
+   "text": "3.491\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12232847979,
+   "kind": "board_print",
+   "text": "3.532\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12273703377,
+   "kind": "board_print",
+   "text": "3.572\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12314659552,
+   "kind": "board_print",
+   "text": "3.614\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12365807892,
+   "kind": "board_print",
+   "text": "3.655\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12396477978,
+   "kind": "board_print",
+   "text": "3.696\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12437347782,
+   "kind": "board_print",
+   "text": "3.737\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12478290328,
+   "kind": "board_print",
+   "text": "3.777\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12519068817,
+   "kind": "board_print",
+   "text": "3.819\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12559997207,
+   "kind": "board_print",
+   "text": "3.860\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12600883273,
+   "kind": "board_print",
+   "text": "3.901\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12641685754,
+   "kind": "board_print",
+   "text": "3.942\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12682515337,
+   "kind": "board_print",
+   "text": "3.983\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12723329603,
+   "kind": "board_print",
+   "text": "4.024\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12764253492,
+   "kind": "board_print",
+   "text": "4.065\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12805205273,
+   "kind": "board_print",
+   "text": "4.106\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12846174137,
+   "kind": "board_print",
+   "text": "4.147\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12886994195,
+   "kind": "board_print",
+   "text": "4.188\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12927789287,
+   "kind": "board_print",
+   "text": "4.229\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 12968653617,
+   "kind": "board_print",
+   "text": "4.270\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13009569355,
+   "kind": "board_print",
+   "text": "4.311\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13050533770,
+   "kind": "board_print",
+   "text": "4.352\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13091473672,
+   "kind": "board_print",
+   "text": "4.393\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13132462657,
+   "kind": "board_print",
+   "text": "4.434\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13173353485,
+   "kind": "board_print",
+   "text": "4.475\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13224412316,
+   "kind": "board_print",
+   "text": "4.516\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13265365633,
+   "kind": "board_print",
+   "text": "4.557\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13306237842,
+   "kind": "board_print",
+   "text": "4.598\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13347020435,
+   "kind": "board_print",
+   "text": "4.639\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13387887295,
+   "kind": "board_print",
+   "text": "4.680\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13428752617,
+   "kind": "board_print",
+   "text": "4.721\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13469709847,
+   "kind": "board_print",
+   "text": "4.762\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13510491083,
+   "kind": "board_print",
+   "text": "4.803\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13551361914,
+   "kind": "board_print",
+   "text": "4.844\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13592320546,
+   "kind": "board_print",
+   "text": "4.885\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13633113129,
+   "kind": "board_print",
+   "text": "4.926\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13674084156,
+   "kind": "board_print",
+   "text": "4.967\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13715014414,
+   "kind": "board_print",
+   "text": "5.008\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13755911727,
+   "kind": "board_print",
+   "text": "5.049\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13796852877,
+   "kind": "board_print",
+   "text": "5.090\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13837806744,
+   "kind": "board_print",
+   "text": "5.131\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13878755811,
+   "kind": "board_print",
+   "text": "5.172\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13919640287,
+   "kind": "board_print",
+   "text": "5.213\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 13960511738,
+   "kind": "board_print",
+   "text": "5.254\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14001283940,
+   "kind": "board_print",
+   "text": "5.295\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14042260710,
+   "kind": "board_print",
+   "text": "5.336\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14083208923,
+   "kind": "board_print",
+   "text": "5.377\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14124072611,
+   "kind": "board_print",
+   "text": "5.418\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14165005846,
+   "kind": "board_print",
+   "text": "5.459\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14205822722,
+   "kind": "board_print",
+   "text": "5.500\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14246665464,
+   "kind": "board_print",
+   "text": "5.541\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14287611247,
+   "kind": "board_print",
+   "text": "5.582\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14328160923,
+   "kind": "board_print",
+   "text": "5.623\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14369102767,
+   "kind": "board_print",
+   "text": "5.664\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14410042750,
+   "kind": "board_print",
+   "text": "5.705\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14450996407,
+   "kind": "board_print",
+   "text": "5.746\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14492086956,
+   "kind": "board_print",
+   "text": "5.787\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14532779827,
+   "kind": "board_print",
+   "text": "5.828\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14573672796,
+   "kind": "board_print",
+   "text": "5.869\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14614626021,
+   "kind": "board_print",
+   "text": "5.915\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14655589286,
+   "kind": "board_print",
+   "text": "5.956\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14696518531,
+   "kind": "board_print",
+   "text": "5.997\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14737459603,
+   "kind": "board_print",
+   "text": "6.038\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14778407867,
+   "kind": "board_print",
+   "text": "6.079\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14819347181,
+   "kind": "board_print",
+   "text": "6.120\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14860302966,
+   "kind": "board_print",
+   "text": "6.161\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14901252706,
+   "kind": "board_print",
+   "text": "6.202\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14942185797,
+   "kind": "board_print",
+   "text": "6.243\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 14983133538,
+   "kind": "board_print",
+   "text": "6.284\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15024842980,
+   "kind": "board_print",
+   "text": "6.325\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15065801824,
+   "kind": "board_print",
+   "text": "6.366\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15106762303,
+   "kind": "board_print",
+   "text": "6.406\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15147708912,
+   "kind": "board_print",
+   "text": "6.448\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15188515855,
+   "kind": "board_print",
+   "text": "6.489\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15229449093,
+   "kind": "board_print",
+   "text": "6.530\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15270374995,
+   "kind": "board_print",
+   "text": "6.571\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15311221733,
+   "kind": "board_print",
+   "text": "6.612\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15352190609,
+   "kind": "board_print",
+   "text": "6.652\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15393137733,
+   "kind": "board_print",
+   "text": "6.694\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15434092390,
+   "kind": "board_print",
+   "text": "6.735\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15474969695,
+   "kind": "board_print",
+   "text": "6.776\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15515829291,
+   "kind": "board_print",
+   "text": "6.817\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15556714726,
+   "kind": "board_print",
+   "text": "6.858\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15597643651,
+   "kind": "board_print",
+   "text": "6.899\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15638597900,
+   "kind": "board_print",
+   "text": "6.940\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15679526935,
+   "kind": "board_print",
+   "text": "6.981\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15720491761,
+   "kind": "board_print",
+   "text": "7.022\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15771628250,
+   "kind": "board_print",
+   "text": "7.063\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15802341540,
+   "kind": "board_print",
+   "text": "7.104\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15853497032,
+   "kind": "board_print",
+   "text": "7.145\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15884267228,
+   "kind": "board_print",
+   "text": "7.186\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15935239808,
+   "kind": "board_print",
+   "text": "7.227\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 15976176581,
+   "kind": "board_print",
+   "text": "7.268\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16017066592,
+   "kind": "board_print",
+   "text": "7.309\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16058019521,
+   "kind": "board_print",
+   "text": "7.350\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16098882401,
+   "kind": "board_print",
+   "text": "7.391\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16139751035,
+   "kind": "board_print",
+   "text": "7.432\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16180618035,
+   "kind": "board_print",
+   "text": "7.473\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16221565650,
+   "kind": "board_print",
+   "text": "7.514\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16262426293,
+   "kind": "board_print",
+   "text": "7.555\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16303286981,
+   "kind": "board_print",
+   "text": "7.596\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16344167627,
+   "kind": "board_print",
+   "text": "7.637\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16385130979,
+   "kind": "board_print",
+   "text": "7.678\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16426125428,
+   "kind": "board_print",
+   "text": "7.719\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16467074483,
+   "kind": "board_print",
+   "text": "7.760\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16508068488,
+   "kind": "board_print",
+   "text": "7.801\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16548777463,
+   "kind": "board_print",
+   "text": "7.842\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16589730261,
+   "kind": "board_print",
+   "text": "7.883\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16630736658,
+   "kind": "board_print",
+   "text": "7.924\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16671541579,
+   "kind": "board_print",
+   "text": "7.965\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16712410415,
+   "kind": "board_print",
+   "text": "8.006\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16753368259,
+   "kind": "board_print",
+   "text": "8.047\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16794330507,
+   "kind": "board_print",
+   "text": "8.088\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16835196720,
+   "kind": "board_print",
+   "text": "8.129\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16876170536,
+   "kind": "board_print",
+   "text": "8.170\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16917052256,
+   "kind": "board_print",
+   "text": "8.211\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16958022136,
+   "kind": "board_print",
+   "text": "8.252\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 16998995679,
+   "kind": "board_print",
+   "text": "8.293\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17039965037,
+   "kind": "board_print",
+   "text": "8.334\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17080833904,
+   "kind": "board_print",
+   "text": "8.375\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17121685376,
+   "kind": "board_print",
+   "text": "8.415\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17162572971,
+   "kind": "board_print",
+   "text": "8.457\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17203474071,
+   "kind": "board_print",
+   "text": "8.498\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17244263100,
+   "kind": "board_print",
+   "text": "8.539\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17285119187,
+   "kind": "board_print",
+   "text": "8.580\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17326074490,
+   "kind": "board_print",
+   "text": "8.621\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17366934749,
+   "kind": "board_print",
+   "text": "8.661\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17407967226,
+   "kind": "board_print",
+   "text": "8.703\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17448829075,
+   "kind": "board_print",
+   "text": "8.744\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17489695341,
+   "kind": "board_print",
+   "text": "8.785\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17530402421,
+   "kind": "board_print",
+   "text": "8.826\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17571205447,
+   "kind": "board_print",
+   "text": "8.867\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17612153405,
+   "kind": "board_print",
+   "text": "8.908\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17653110944,
+   "kind": "board_print",
+   "text": "8.949\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17693966453,
+   "kind": "board_print",
+   "text": "8.990\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17734819972,
+   "kind": "board_print",
+   "text": "9.031\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17775683052,
+   "kind": "board_print",
+   "text": "9.072\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17816433849,
+   "kind": "board_print",
+   "text": "9.113\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17857369759,
+   "kind": "board_print",
+   "text": "9.154\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17898266724,
+   "kind": "board_print",
+   "text": "9.195\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17939038719,
+   "kind": "board_print",
+   "text": "9.236\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 17980008789,
+   "kind": "board_print",
+   "text": "9.277\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18020749725,
+   "kind": "board_print",
+   "text": "9.318\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18061682175,
+   "kind": "board_print",
+   "text": "9.359\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18102577115,
+   "kind": "board_print",
+   "text": "9.400\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18143336276,
+   "kind": "board_print",
+   "text": "9.441\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18184168590,
+   "kind": "board_print",
+   "text": "9.482\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18225116705,
+   "kind": "board_print",
+   "text": "9.523\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18266087388,
+   "kind": "board_print",
+   "text": "9.564\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18306955366,
+   "kind": "board_print",
+   "text": "9.605\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18347941037,
+   "kind": "board_print",
+   "text": "9.646\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18388908573,
+   "kind": "board_print",
+   "text": "9.686\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18429853828,
+   "kind": "board_print",
+   "text": "9.728\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18470705580,
+   "kind": "board_print",
+   "text": "9.769\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18511660164,
+   "kind": "board_print",
+   "text": "9.810\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18552588422,
+   "kind": "board_print",
+   "text": "9.851\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18593553437,
+   "kind": "board_print",
+   "text": "9.892\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18634506692,
+   "kind": "board_print",
+   "text": "9.932\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18675473822,
+   "kind": "board_print",
+   "text": "9.974\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18716415175,
+   "kind": "board_print",
+   "text": "10.015\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18757353651,
+   "kind": "board_print",
+   "text": "10.056\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18798310793,
+   "kind": "board_print",
+   "text": "10.097\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18839279878,
+   "kind": "board_print",
+   "text": "10.138\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18880214637,
+   "kind": "board_print",
+   "text": "10.179\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18921094075,
+   "kind": "board_print",
+   "text": "10.220\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 18962020590,
+   "kind": "board_print",
+   "text": "10.261\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19002957394,
+   "kind": "board_print",
+   "text": "10.302\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19054097426,
+   "kind": "board_print",
+   "text": "10.343\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19084842629,
+   "kind": "board_print",
+   "text": "10.384\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19125777616,
+   "kind": "board_print",
+   "text": "10.425\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19166506420,
+   "kind": "board_print",
+   "text": "10.466\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19207359571,
+   "kind": "board_print",
+   "text": "10.507\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19248177112,
+   "kind": "board_print",
+   "text": "10.548\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19289121873,
+   "kind": "board_print",
+   "text": "10.589\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19330083804,
+   "kind": "board_print",
+   "text": "10.630\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19370929795,
+   "kind": "board_print",
+   "text": "10.671\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19411951021,
+   "kind": "board_print",
+   "text": "10.712\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19452909211,
+   "kind": "board_print",
+   "text": "10.753\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19493669197,
+   "kind": "board_print",
+   "text": "10.794\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19534542511,
+   "kind": "board_print",
+   "text": "10.835\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19575329224,
+   "kind": "board_print",
+   "text": "10.876\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19616188106,
+   "kind": "board_print",
+   "text": "10.917\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19656876929,
+   "kind": "board_print",
+   "text": "10.958\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19697728013,
+   "kind": "board_print",
+   "text": "10.999\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19738662090,
+   "kind": "board_print",
+   "text": "11.040\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19779505059,
+   "kind": "board_print",
+   "text": "11.081\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19830574835,
+   "kind": "board_print",
+   "text": "11.122\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19871427981,
+   "kind": "board_print",
+   "text": "11.163\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19912278147,
+   "kind": "board_print",
+   "text": "11.204\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19953149768,
+   "kind": "board_print",
+   "text": "11.245\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 19994130871,
+   "kind": "board_print",
+   "text": "11.286\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 20035104220,
+   "kind": "board_print",
+   "text": "11.327\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 20075977672,
+   "kind": "board_print",
+   "text": "11.368\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 20116482483,
+   "kind": "board_print",
+   "text": "11.409\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 20157372256,
+   "kind": "board_print",
+   "text": "11.450\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 20198253803,
+   "kind": "board_print",
+   "text": "11.491\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 20239209640,
+   "kind": "board_print",
+   "text": "11.532\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 20280142207,
+   "kind": "board_print",
+   "text": "11.573\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 20321014226,
+   "kind": "board_print",
+   "text": "11.614\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 20361954587,
+   "kind": "board_print",
+   "text": "11.655\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 20402829531,
+   "kind": "board_print",
+   "text": "11.696\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 20443787231,
+   "kind": "board_print",
+   "text": "11.737\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 20484645332,
+   "kind": "board_print",
+   "text": "11.778\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 20525544945,
+   "kind": "board_print",
+   "text": "11.819\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 20566527366,
+   "kind": "board_print",
+   "text": "11.860\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 20607418842,
+   "kind": "board_print",
+   "text": "11.901\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 20648371524,
+   "kind": "board_print",
+   "text": "11.942\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 20689340572,
+   "kind": "board_print",
+   "text": "11.983\tevent\tinput\tjoystick_L\n"
+  },
+  {
+   "t_ns": 21200462472,
+   "kind": "board_print",
+   "text": "12.003\tvariable\trun_end\t{\n\t\t\t\"ang_hi\": 0.0\n\t\t\t\"ang_lo\": -35.0\n\t\t\t\"angout\": 0\n\t\t\t\"board\": left\n\t\t\t\"brake_ncm\": 1.0\n\t\t\t\"do_brake\": 0\n\t\t\t\"do_move\": 1\n\t\t\t\"heartbeat_interval\": 40\n\t\t\t\"hold\": 0\n\t\t\t\"instr\": 1\n\t\t\t\"move_degrees\": -35.0\n\t\t\t\"outcome\": \n\t\t\t\"park\": 1\n\t\t\t\"phase\": done\n\t\t\t\"probe_i\": 0\n\t\t\t\"pull_degrees\": 5.0\n\t\t\t\"push_degrees\": 5.0\n\t\t\t\"serial\": E4654C159F504534\n\t\t\t\"status_period_ms\": 2000\n\t\t\t\"touch_ncm\": 0.3\n\t\t\t\"watch_timeout_ms\": 10000\n\t\t\t\"wdt_ms\": 0\n\t\t\t}\n"
+  }
+ ]
+}

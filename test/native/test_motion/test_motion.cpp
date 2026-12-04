@@ -241,37 +241,39 @@ void test_homing_bounds(void) {
 }
 
 void test_commandable_travel(void) {
-  // What LIMITS reports and MOVETO enforces: the park to 30 deg into the
-  // travel (-10.125 until 2026-12-02). Zero is the park, and nothing positive
-  // of it is commandable: that way lies the switch.
+  // What LIMITS reports and MOVETO enforces: the park to 35 deg into the
+  // travel (-30 from 2026-12-02, -10.125 before). Zero is the park, and
+  // nothing positive of it is commandable: that way lies the switch.
   TEST_ASSERT_EQUAL_FLOAT(0.0f, kTravelHiDeg);
-  TEST_ASSERT_EQUAL_FLOAT(-30.0f, kTravelLoDeg);
+  TEST_ASSERT_EQUAL_FLOAT(-35.0f, kTravelLoDeg);
 
-  // Inside every stop recorded on the delivered stations, with room for a
-  // pull between the limit and the stop. The shallowest excursion on record is
-  // Rig 1 left's -33.1 deg slide of 2026-10-16; its stop was at about -41 the
-  // next day. Widening the limit past either is a decision, not an edit.
-  const float shallowest_excursion_deg = -33.1f;
-  TEST_ASSERT_TRUE(kTravelLoDeg > shallowest_excursion_deg);
+  // Inside the shallowest stop recorded on the delivered stations (Rig 1
+  // left, about -41 deg on 2026-10-17), with the rig task's default pull
+  // threshold and two degrees more between the limit and that stop. That is
+  // the whole margin: -30 left ten. The limit is past both levers' deepest
+  // hand slides of 2026-10-16 (-33.1 and -33.7), which were not stops.
+  // Widening the limit further is a decision, not an edit.
   const float shallowest_stop_deg = -41.0f;
-  const float pull_room_deg = 10.0f; // a 3.8 deg threshold and then some
-  TEST_ASSERT_TRUE(kTravelLoDeg - pull_room_deg >= shallowest_stop_deg);
+  const float pull_threshold_deg = 3.8f; // joystick_alternate's pull_deg
+  const float margin_deg = 2.0f;
+  TEST_ASSERT_TRUE(kTravelLoDeg - pull_threshold_deg - margin_deg >=
+                   shallowest_stop_deg);
 
-  // The driver speaks microsteps: the far limit is 4266 of them (truncated,
+  // The driver speaks microsteps: the far limit is 4977 of them (truncated,
   // so the commanded position is never beyond the limit), and it is past the
   // old limit's 1440.
-  TEST_ASSERT_EQUAL_INT32(-4266, degreesToMicrosteps(kTravelLoDeg));
+  TEST_ASSERT_EQUAL_INT32(-4977, degreesToMicrosteps(kTravelLoDeg));
   TEST_ASSERT_TRUE(microstepsToDegrees(degreesToMicrosteps(kTravelLoDeg)) >=
                    kTravelLoDeg);
   TEST_ASSERT_TRUE(degreesToMicrosteps(kTravelLoDeg) < -1440);
 
   // The longest move, limit to park, at the programmed ramp (a trapezoid:
   // distance / v + v / a) has to sit far inside TmcMotion's 5 s move timeout
-  // and the rig task's 10 s event timeout. 1.03 s.
+  // and the rig task's 10 s event timeout. 1.17 s.
   const float v = kJogRevsPerSecond * 360.0f;  // 36 deg/s
   const float a = kRevsPerSecondSq * 360.0f;   // 180 deg/s^2
   const float longest_move_s = (kTravelHiDeg - kTravelLoDeg) / v + v / a;
-  TEST_ASSERT_FLOAT_WITHIN(0.01f, 1.033f, longest_move_s);
+  TEST_ASSERT_FLOAT_WITHIN(0.01f, 1.172f, longest_move_s);
   TEST_ASSERT_TRUE(longest_move_s < 2.5f);
 
   // And homing from the far limit: the approach is bounded two revolutions

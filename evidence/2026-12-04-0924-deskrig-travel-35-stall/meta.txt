@@ -1,0 +1,138 @@
+Desk rig: the commandable travel moved from -30 to -35 deg, a lever driven into its far hard stop
+on purpose, and the stall detector changed because of what that showed. Peter's desk computer,
+2026-12-04, 09:24-10:28 local.
+why: the researcher, on v1.0.2 at Rig 1 since 2026-12-03 and presenting at -25, asked for more
+  than -30. Rig 1's stops as last recorded (2026-10-17) are at about -41 (left) and -46 to -50
+  (right); Peter chose -35. He also asked what the firmware does when a lever meets a stop that
+  sits inside the limit (a stop moved by accident), and whether that can be hardened.
+firmware, four builds of examples/PyControlLinkQp for mouse_joystick_qp_rev2, every one
+  `v1.0.2-2-gfe4b63d-dirty` by git describe (HEAD fe4b63d plus the uncommitted change), told
+  apart by sha256 and by what `limits` reports:
+  bench build 1 (firmware_bench_build_1.txt, ad9709cf...): kTravelLoDeg -35, nothing else.
+  survey build 1 (firmware_survey_build.txt, 5951c1df...): the same with the limit at -75, a
+        temporary edit that is not in the tree, so that a move can reach a stop.
+  survey build 2 (firmware_survey_build_2.txt): the limit at -75 and the follow check with a
+        signed ratio (src/FollowCheck.hpp, new).
+  bench build 2, the release candidate (firmware_bench_build_2.txt, 8db87c6e...): the tree as
+        it is to be committed, limit -35 and the signed follow check.
+  Host checks: 166 of 166 native tests (157 before; 9 new in test/native/test_follow, one of
+  which replays left_survey.log), 189 pycontrol tests, compiles of PyControlLinkQp for qp_rev2,
+  qp_rev1 and qp_sim_usb, PyControlLink for rev2 and rev1, MotionAndHoming for rev2.
+host: Peter's desk computer (Debian 13, Guix shell in the pixi default environment, Python 3.14,
+  pyserial 3.5); the pyControl runs with .pixi/envs/pycontrol/bin/python and pyControl 2.1.1.
+  Board 8 (unit C, LEFT, E4654C159F504534, Breakout port 1), board 9 (unit D, RIGHT,
+  E4654C159F234234, port 4), pyboard 3968348E3233. 36 V on. No logic-analyzer capture. Nobody
+  at the levers; Peter in the conversation, and at the desk for the re-plug at 10:03.
+tools: scripts/update_firmware.py is joystick-rig's updater as merged there (sha256 3d627b41...,
+  the file that ran on Windows on 2026-12-03; its last change had not run on Linux with a board
+  until today). scripts/stall_probe.py (new) drives one board through the pyboard's raw REPL:
+  bring-up, a list of moves, `status` every 20 ms while a move is in flight (encoder angle,
+  ramp generator xactual, board clock), recovery after a fault. scripts/stall_summary.py reduces
+  its logs (stall_summary_before.txt, stall_summary_after.txt). scripts/pyb_soft_reset.py as in
+  tools/.
+
+the limit, bench build 1 (old follow check):
+  09:24 before: both boards fw v1.0.2, travel -30.0..0.0 (00_before_list_verify.log).
+  09:25 both boards flashed with the updater in 17 s, both restart requests honoured, read-back
+        travel -35.0..0.0 (01_flash_bench_build_1.log).
+  09:25 left, mouse_joystick_check, present -35: TARGET -35.016 1.2 s after the command,
+        RELEASED, NOMOVE, park 0.0 (left_present_m350.*).
+  09:26 right, the same: TARGET -34.924, park +0.084 (right_present_m350.*). Neither lever met
+        a stop at -35: both desk stops are deeper.
+
+the stop, survey build 1 on the left board (old follow check), 09:28-09:47:
+  09:28 flashed (02_flash_survey_left.log), `limits` -75.0..0.0. 09:29 the first probe run did
+        nothing: the program was sent to the pyboard in one write and arrived damaged
+        (left_survey_attempt1_program_not_loaded.log); it now goes in 256-byte pieces.
+  09:34 left_survey.log: move to -35 (TARGET -35.016), then to -75. The lever stood still from
+        -54.366; five `status` samples later (100 ms, the ramp generator 3 deg past it) the
+        encoder went BACK, to -50.85, and returned to -54.366 over the next 100 ms; FAULT code 2
+        not_following came 289 ms after the lever first stopped, with xactual at -65.06, 10.7 deg
+        past it. The rail dropped with the fault as always. clrfault, hv on, home from the stop:
+        HOMED 1.58 s after `home`; present -20: TARGET -19.983.
+        What happened: a stepper pressed against a stop holds until the field is two full
+        steps (3.6 deg) ahead, then the rotor falls back one electrical cycle (7.2 deg of
+        field, so 3.5 deg off the stop) and is carried into the stop again. The follow check
+        took the absolute value of measured over commanded travel, so the window holding the
+        fall-back read as following and reset the count of failed windows.
+  09:37, 09:46 six such stalls in all (stall_summary_before.txt): FAULT 86 to 289 ms after the
+        lever stopped. In four of the six the rotor fell back (2.8 to 3.5 deg) and the ramp
+        generator was 10.2 to 10.7 deg past the lever at the fault; in the other two 2.9 and
+        3.6 deg, no fall-back. The stop reads -54.27 to -54.37 where the lever first stands
+        still and -55.08 to -55.17 pressed. Every recovery homed (1.56 to 1.58 s) and every
+        present after it landed within a count: nothing accumulates.
+  09:37 left_band_before.log, targets near the stop (pressed position -55.17): 0.1 deg beyond it,
+        TARGET 0.10 short; 0.6 beyond, TARGET 0.60 short, xactual 1.2 deg past the lever; 1.1
+        beyond, TARGET 1.10 short, xactual 2.84 deg past the lever. The NEXT move, 10 deg back
+        off the stop, then faulted not_following about 0.2 s in with the lever still on the stop:
+        the ramp generator spent its first 2.9 deg coming back to where the lever was, and
+        that counted as two flat windows. (The probe did not recover after that fault, so the
+        2, 3 and 4.5 deg targets of that run were refused `faulted`.) In the rig's tasks a
+        release follows every present and resyncs the two frames, so this second fault needs
+        two moves in a row with no release between.
+
+the restart request refused, 09:46-10:03:
+  09:46 the right board would not take the survey build: the updater's 1200 baud request got
+        `[Errno 32] Broken pipe`, the board stayed listed, NOT updated, exit code 1, twice
+        (04_flash_survey_right.log, 05_...retry.log). The board had taken the same request at
+        09:25. It answered `id` and `status` over its RJ-45 throughout
+        (06_right_board_after_touch_refused.log). right_survey_before.log is therefore bench
+        build 1 on the right: -35 reached (TARGET -35.016), -75 refused `nak outofrange`.
+  09:56 the left board refused the same way (07_flash_survey_fixed_left.log), 27 min after it
+        had last taken one. Lowering DTR drew a broken pipe (the right board at 1200 baud, the
+        left at 1200 and at 115200) with no other process on the port and an ordinary open
+        succeeding: the CDC interface was refusing that request while the firmware ran. This is the open item "two of four v1.0 units ignore the 1200
+        baud touch" (.agents/PLANS.md), now seen on unit C as well. Not diagnosed. Nothing in
+        this computer's reach re-enumerates a USB device without root.
+  10:03 Peter unplugged and re-plugged the desk rig's USB hub. Both boards took the request the
+        first time after it (08_..., 09_...), and the left board three more times in the next
+        twenty minutes.
+
+the stop again, survey build 2 on the left board (signed follow check), 10:03-10:06:
+  ten stalls from a move to -75 (left_survey_after.log, left_repeat_after.log,
+  left_repeat_after_2.log, left_band_after.log; stall_summary_after.txt): FAULT 60 to 121 ms
+  after the lever stopped, the ramp generator 2.5 to 4.4 deg past it. In nine the rotor never
+  fell back; in one it did (3.6 deg) and that window was the second failed one, 121 ms, 4.4 deg.
+  Every recovery homed (1.56 to 1.58 s).
+  targets near the stop (pressed position -55.08): 0.2 deg short of it, TARGET exact; 0.2 beyond,
+  TARGET 0.22 short; 0.7 beyond, TARGET 0.72 short with xactual 1.6 deg past the lever, and the
+  move back off the stop after each of these arrived; 1.2 beyond, FAULT not_following during
+  the present's corrections; 2.2 and 3.7 beyond, FAULT 2.6 and 2.7 deg past the lever.
+  So a target within about a degree of a stop still ends as TARGET with the encoder's angle,
+  short of the command (uart-protocol.md V1.13 says a host that cares compares). That is not
+  changed here.
+
+the release candidate, bench build 2 on both boards, 10:06-10:28:
+  10:06 both flashed, read-back travel -35.0..0.0 (09_flash_bench_build_2.log).
+  10:06 left, the rig's own task verbatim (joystick-rig main ff57201, tasks/rig1/joystick_trial.py
+        on hardware_definitions/superseded/hardware_definition_joystick_261007.py), 40 trials at
+        -35, iti 1 s, watch 1 s: `session complete: 40 trials`, 80 moves, no fault
+        (left_rigtask_40trials_m35.*).
+  10:17 right, the same at -25: complete, no fault (right_rigtask_40trials_m25.*).
+  10:11 right at -35 ended in trial 21, 10:13 and 10:16 left at -5 ended in trials 1 and 6, each
+        with `no reply in watching`, fault mask 0, NO board fault: the released lever relaxed
+        back toward the park by more than the board's 0.5 deg first-motion deadband, so NOMOVE
+        never came and this task waits for it. The relaxation after RELEASED read 0.18 to
+        0.45 deg in the completed trials (0.45 is five encoder counts; the sixth is over the
+        deadband). CONTROL, 10:21: the left board back on the released v1.0.2 image
+        (10_flash_left_v1.0.2_control.log), the same run twice: ended in trial 2 both times
+        the same way (left_rigtask_40trials_m5_v1.0.2_control_run*.*). So this is the lever
+        and the older task, not this change; joystick_alternate does not wait for NOMOVE.
+        Three single trials of mouse_joystick_check at -5 on the left gave NOMOVE each time
+        (left_check_m5_*.*).
+  10:23 left, 10:24 right, moves only, through stall_probe.py: 40 x (-5, 0), 10 x (-35, 0), a
+        park: 101 TARGETs on each board, the worst 0.091 deg (one count) from its command, no
+        fault; then -35.5: `nak outofrange`, nothing moved (*_moves_100_build2.log).
+  10:26 each lever left at -35 with the rail off, then homed from there: HOMED 1.42 s (left)
+        and 1.39 s (right) after `home`, present -35 TARGET -35.016 on both, park
+        (*_leave_at_m35.*, *_home_from_m35.*).
+writes today: left board 6 (bench 1, survey 1, survey 2, bench 2, v1.0.2, bench 2) and one
+  update refused; right board 2 (bench 1, bench 2) and two refused.
+not done: the right lever was not driven into its stop (its board never held a survey build),
+  so where the right desk stop is, and the right station's stall, are not measured. No hand on
+  a lever: no PULL at a deep present, no held lever during a move. A stall at the homing
+  approach speed was not provoked. joystick_alternate was not run (no lick port at the desk).
+  Nothing was measured with a meter, a gauge, a scope or an analyzer. Rig 1 untouched. Whether
+  the restart request survives a longer time or more rail cycles after a re-plug was not tried.
+after: both desk boards on bench build 2 (limit -35, signed follow check), rails off, levers
+  at the park. They are to be reflashed from the tag once it exists.

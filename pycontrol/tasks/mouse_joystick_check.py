@@ -48,8 +48,8 @@ v.board = "right"
 v.heartbeat_interval = 40  # ms
 
 # The presented position. Travel runs negative from the parked zero (the
-# switch end); -5 is well inside the -30 deg the board reports in LIMITS
-# (-10.125 on firmware before v1.0.2).
+# switch end); -5 is well inside the -35 deg the board reports in LIMITS
+# (-30 on v1.0.2, -10.125 before it).
 v.move_degrees = -5.0
 
 # Set 0 to stop after arming, which is the right setting the first time a board
@@ -97,13 +97,13 @@ v.probe_i = 0
 # status_period_ms, until the run ends (no watch, no TRIAL, no park), so a
 # hand can move the joystick against the brake while the angle and torque
 # BNCs are on a scope; angout = 1 turns the angle output on (ANGSCALE
-# ang_lo..ang_hi, the board's travel: LIMITS travel_lo/travel_hi, -30..0
-# on pcb v1.0 with the rig firmware since v1.0.2), sent right behind the present move
+# ang_lo..ang_hi, the board's travel: LIMITS travel_lo/travel_hi, -35..0
+# on pcb v1.0 with the rig firmware since v1.0.3), sent right behind the present move
 # (acks in `moving` are ignored; behind `home` one of them was lost).
 v.hold = 0
 v.status_period_ms = 2000
 v.angout = 0
-v.ang_lo = -30.0
+v.ang_lo = -35.0
 v.ang_hi = 0.0
 PROBE_MOVES = [-5.0, -2.5, 0.0, -2.5, -5.0, 0.0]
 # The state the task is in, kept by hand: pyControl's task API has no

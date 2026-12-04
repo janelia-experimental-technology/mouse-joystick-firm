@@ -1,0 +1,8 @@
+bench build 2 (the release candidate): v1.0.2-2-gfe4b63d-dirty, examples/PyControlLinkQp, mouse_joystick_qp_rev2: kTravelLoDeg = -35.0f and the signed follow check (src/FollowCheck.hpp)
+sha256 8db87c6edb8fc4019daa85860b5a11f26422f79139e7057379a65d0339c09505  size 287232
+sources differing from v1.0.2:
+ src/Conversions.hpp | 48 ++++++++++++++++-----------
+ src/TmcMotion.hpp   | 95 +++++++++++------------------------------------------
+ 2 files changed, 49 insertions(+), 94 deletions(-)
+?? src/FollowCheck.hpp
+?? test/native/test_follow/

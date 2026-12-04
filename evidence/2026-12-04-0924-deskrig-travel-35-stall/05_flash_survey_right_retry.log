@@ -1,0 +1,21 @@
+09:48:21
+Image /tmp/claude-1001/-home-peter-Repositories-orb-weaver-mouse-joystick-firm/e82f9002-512a-4802-9bdb-a1d7748ec4c8/scratchpad/bench35/survey75.uf2 (not the bundled one: no checksum or version to compare)
+
+About to update 1 board(s), one at a time:
+  E4654C159F234234  /dev/ttyACM0
+Stop any running pyControl task first: a board restarts during its update and its
+motor is unpowered until a task raises the rail again.
+
+Board E4654C159F234234 on /dev/ttyACM0
+  restarting it into the bootloader
+    waiting for the RPI-RP2 drive
+  The board did not restart, and its port could not be opened:
+    [Errno 32] Broken pipe
+  If another program has /dev/ttyACM0 open, close it. Trying once more.
+    waiting for the RPI-RP2 drive
+  No bootloader drive appeared. The board is untouched if it is still listed by --list.
+  README.md, "A board does not restart", has the by-hand way.
+
+Summary
+  E4654C159F234234  NOT updated
+exit 1
